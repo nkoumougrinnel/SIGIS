@@ -1,0 +1,2728 @@
+{
+ "source": "Programmes de formation ITT, SUP'PTIC, année 2018-2019 (scan)",
+ "regles": {
+  "ponderation_par_defaut": "EC sans TP : CC 40 · SN 60 ; EC avec TP : CC 20 · TP 20 · SN 60 ; Sport, Discipline, Éducation civique, visite, stage, PFE : note unique",
+  "note_minimale_ec": "10 par défaut, valeur réelle à fournir",
+  "note_eliminatoire": 7
+ },
+ "programmes": [
+  {
+   "niveau": "ITT1",
+   "semestre": "S1",
+   "specialite": "TC",
+   "specialite_nom": "Tronc commun",
+   "ues": [
+    {
+     "code": "IT11",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT111",
+       "intitule": "Analyse 1",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 12
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT112",
+       "intitule": "Algèbre 1",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT12",
+     "categorie": "fondamentale",
+     "credits": 7,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT121",
+       "intitule": "Optique",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT122",
+       "intitule": "Électromagnétisme et électrostatique",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT123",
+       "intitule": "Électrocinétique et circuits électriques",
+       "heures": {
+        "CM": 26,
+        "TD": 10,
+        "TP": 16
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT13",
+     "categorie": "fondamentale",
+     "credits": 7,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT131",
+       "intitule": "Algorithmique et structures de données",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT132",
+       "intitule": "Programmation (langage C)",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT14",
+     "categorie": "fondamentale",
+     "credits": 7,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT141",
+       "intitule": "Concepts fondamentaux des réseaux informatiques",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT142",
+       "intitule": "Architecture des ordinateurs et systèmes d'exploitation",
+       "heures": {
+        "CM": 26,
+        "TD": 10,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT15",
+     "categorie": "transversale",
+     "credits": 4,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT151",
+       "intitule": "Anglais / Français général 1",
+       "heures": {
+        "CM": 15,
+        "TD": 5,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT152",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT153",
+       "intitule": "Éducation civique",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT1",
+   "semestre": "S2",
+   "specialite": "TC",
+   "specialite_nom": "Tronc commun",
+   "ues": [
+    {
+     "code": "IT21",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT211",
+       "intitule": "Analyse 2",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT212",
+       "intitule": "Algèbre 2",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT22",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT221",
+       "intitule": "Électronique de base",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT222",
+       "intitule": "Électronique des fonctions",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT23",
+     "categorie": "fondamentale",
+     "credits": 7,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT231",
+       "intitule": "Technologies et applications Web",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT232",
+       "intitule": "Concepts des réseaux télécoms",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT233",
+       "intitule": "Concepts fondamentaux en TAV",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT24",
+     "categorie": "fondamentale",
+     "credits": 3,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT240",
+       "intitule": "Visite d'entreprise",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT25",
+     "categorie": "optionnelle",
+     "credits": 4,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT251",
+       "intitule": "Circuits logiques et algèbre de Boole",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT252",
+       "intitule": "Électrotechnique",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT26",
+     "categorie": "transversale",
+     "credits": 3,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT261",
+       "intitule": "Anglais / Français général 2",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT262",
+       "intitule": "Techniques d'expression",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT27",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT271",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT272",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT2",
+   "semestre": "S3",
+   "specialite": "TC",
+   "specialite_nom": "Tronc commun",
+   "ues": [
+    {
+     "code": "IT31",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT311",
+       "intitule": "Traitement du signal",
+       "heures": {
+        "CM": 18,
+        "TD": 6,
+        "TP": 16
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT312",
+       "intitule": "Antennes et propagation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT32",
+     "categorie": "fondamentale",
+     "credits": 7,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT321",
+       "intitule": "Microcontrôleur",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT322",
+       "intitule": "Électronique de puissance",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT323",
+       "intitule": "Énergie et protection des réseaux",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT33",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT331",
+       "intitule": "Systèmes d'information et bases de données",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT332",
+       "intitule": "Programmation orientée objet",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT34",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT341",
+       "intitule": "Probabilités et statistiques",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT342",
+       "intitule": "Théorie des graphes et recherche opérationnelle",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT35",
+     "categorie": "transversale",
+     "credits": 4,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT351",
+       "intitule": "Techniques de recherche documentaire",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT352",
+       "intitule": "Anglais / Français technique",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT353",
+       "intitule": "Introduction à la comptabilité",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT36",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT361",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT362",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT2",
+   "semestre": "S4",
+   "specialite": "IR",
+   "specialite_nom": "Informatique et Réseaux",
+   "ues": [
+    {
+     "code": "IT41",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT411",
+       "intitule": "Asservissement et régulation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT412",
+       "intitule": "Électronique des télécommunications",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT42",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT421",
+       "intitule": "Techniques de commutation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT422",
+       "intitule": "Signalisation et réseaux intelligents",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT43",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT431",
+       "intitule": "Protocoles d'applications",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT432",
+       "intitule": "Techniques et supports de transmission (FH, FO, satellite)",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT44",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT441",
+       "intitule": "Protocoles des réseaux informatiques",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT442",
+       "intitule": "Bases de la sécurité des réseaux et systèmes",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT45",
+     "categorie": "optionnelle",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT451",
+       "intitule": "Organisation des télécoms et TIC",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT452",
+       "intitule": "Anglais / Français professionnel",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT453",
+       "intitule": "Management",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT46",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT461",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT462",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT47",
+     "categorie": "fondamentale",
+     "credits": 3,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT470",
+       "intitule": "Stage en entreprise",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT2",
+   "semestre": "S4",
+   "specialite": "RC",
+   "specialite_nom": "Radiocommunications",
+   "ues": [
+    {
+     "code": "IT41",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT411",
+       "intitule": "Asservissement et régulation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT412",
+       "intitule": "Électronique des télécommunications",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT42",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT421",
+       "intitule": "Techniques de commutation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT422",
+       "intitule": "Signalisation et réseaux intelligents",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT43",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT431",
+       "intitule": "Architecture et fonctions des réseaux",
+       "heures": {
+        "CM": 32,
+        "TD": 8,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT432",
+       "intitule": "Techniques et supports de transmission (FH, FO, satellite)",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT44",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT441",
+       "intitule": "Protocoles des réseaux informatiques",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT442",
+       "intitule": "Bases de la sécurité des réseaux et systèmes",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT45",
+     "categorie": "optionnelle",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT451",
+       "intitule": "Organisation des télécoms et TIC",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT452",
+       "intitule": "Anglais / Français professionnel",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT453",
+       "intitule": "Management",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT46",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT461",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT462",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT47",
+     "categorie": "fondamentale",
+     "credits": 3,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT470",
+       "intitule": "Stage professionnel",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT2",
+   "semestre": "S4",
+   "specialite": "RT",
+   "specialite_nom": "Réseaux et Télécoms",
+   "ues": [
+    {
+     "code": "IT41",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT411",
+       "intitule": "Asservissement et régulation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT412",
+       "intitule": "Électronique des télécommunications",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT42",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT421",
+       "intitule": "Techniques de commutation",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT422",
+       "intitule": "Signalisation et réseaux intelligents",
+       "heures": {
+        "CM": 30,
+        "TD": 10,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT43",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT431",
+       "intitule": "Architecture et fonctions des réseaux",
+       "heures": {
+        "CM": 32,
+        "TD": 8,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT432",
+       "intitule": "Techniques et supports de transmission (FH, FO, satellite)",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT44",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT441",
+       "intitule": "Protocoles des réseaux informatiques",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT442",
+       "intitule": "Bases de la sécurité des réseaux et systèmes",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT45",
+     "categorie": "optionnelle",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT451",
+       "intitule": "Organisation des télécoms et TIC",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT452",
+       "intitule": "Anglais / Français professionnel",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT453",
+       "intitule": "Management",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT46",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT461",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT462",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT47",
+     "categorie": "fondamentale",
+     "credits": 3,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT470",
+       "intitule": "Stage professionnel",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT3",
+   "semestre": "S5",
+   "specialite": "IR",
+   "specialite_nom": "Informatique et Réseaux",
+   "ues": [
+    {
+     "code": "IT51",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT511",
+       "intitule": "Sécurité avancée des réseaux et systèmes",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT512",
+       "intitule": "Administration des systèmes et réseaux",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT52",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT521",
+       "intitule": "Programmation et applications réseaux",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT522",
+       "intitule": "Applications client-serveur",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT523",
+       "intitule": "Bases de données avancées et analyse des données",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT53",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT531",
+       "intitule": "Systèmes embarqués temps réel",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT532",
+       "intitule": "Développement de services et applications mobiles",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT54",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT541",
+       "intitule": "Interaction homme-machine (IHM)",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT542",
+       "intitule": "Cloud computing",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT55",
+     "categorie": "transversale",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT551",
+       "intitule": "Anglais / Français professionnel et de spécialité",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT552",
+       "intitule": "Gestion des projets télécoms et TIC",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT553",
+       "intitule": "Réglementation et régulation des télécoms et TIC",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT56",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT561",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT562",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT3",
+   "semestre": "S5",
+   "specialite": "RC",
+   "specialite_nom": "Radiocommunications",
+   "ues": [
+    {
+     "code": "IT51",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT511",
+       "intitule": "Réseaux mobiles : principes et normes",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT512",
+       "intitule": "Développement de services et applications mobiles",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT52",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT521",
+       "intitule": "Système d'information géographique et cartographie",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT522",
+       "intitule": "Programmation et applications réseaux",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT53",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT531",
+       "intitule": "Systèmes de radiocommunications privées",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT532",
+       "intitule": "Optimisation et planification des réseaux",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT54",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT541",
+       "intitule": "Évolution des réseaux et des services",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT542",
+       "intitule": "Dimensionnement et optimisation des réseaux radiomobiles",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT55",
+     "categorie": "transversale",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT551",
+       "intitule": "Anglais / Français professionnel et de spécialité",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT552",
+       "intitule": "Gestion des projets télécoms et TIC",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT553",
+       "intitule": "Réglementation et régulation des télécoms et TIC",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT56",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT561",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT562",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT3",
+   "semestre": "S5",
+   "specialite": "RT",
+   "specialite_nom": "Réseaux et Télécoms",
+   "ues": [
+    {
+     "code": "IT51",
+     "categorie": "fondamentale",
+     "credits": 8,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT511",
+       "intitule": "Technologies large bande",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT512",
+       "intitule": "Évolution des réseaux et services",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT513",
+       "intitule": "Optimisation et planification des réseaux",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT52",
+     "categorie": "fondamentale",
+     "credits": 7,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT521",
+       "intitule": "Étude et ingénierie des réseaux d'accès",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT522",
+       "intitule": "Communications par satellite",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT53",
+     "categorie": "fondamentale",
+     "credits": 8,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT531",
+       "intitule": "PABX et réseaux PABX",
+       "heures": {
+        "CM": 20,
+        "TD": 6,
+        "TP": 14
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT532",
+       "intitule": "Techniques avancées de multiplexage",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT533",
+       "intitule": "Étude et exploitation des systèmes de commutation (Alcatel, Ericsson)",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT54",
+     "categorie": "transversale",
+     "credits": 5,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT541",
+       "intitule": "Anglais / Français professionnel et de spécialité",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT542",
+       "intitule": "Gestion des projets télécoms et TIC",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT543",
+       "intitule": "Réglementation et régulation des télécoms et TIC",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT55",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT551",
+       "intitule": "Sport",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT552",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT3",
+   "semestre": "S6",
+   "specialite": "IR",
+   "specialite_nom": "Informatique et Réseaux",
+   "ues": [
+    {
+     "code": "IT61",
+     "categorie": "fondamentale",
+     "credits": 15,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT611",
+       "intitule": "Routage et interconnexion des réseaux et services",
+       "heures": {
+        "CM": 32,
+        "TD": 8,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT612",
+       "intitule": "Génie logiciel",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT62",
+     "categorie": "fondamentale",
+     "credits": 8,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT621",
+       "intitule": "Qualité de service et performance des réseaux",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT622",
+       "intitule": "Techniques de recherche d'emploi et de stage",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT63",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT631",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT64",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT641",
+       "intitule": "Insertion professionnelle (stage projet, PFE)",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT3",
+   "semestre": "S6",
+   "specialite": "RC",
+   "specialite_nom": "Radiocommunications",
+   "ues": [
+    {
+     "code": "IT61",
+     "categorie": "fondamentale",
+     "credits": 9,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT611",
+       "intitule": "Routage et interconnexion des réseaux et services",
+       "heures": {
+        "CM": 32,
+        "TD": 8,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT612",
+       "intitule": "Réseaux mobiles par satellite",
+       "heures": {
+        "CM": 24,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT62",
+     "categorie": "fondamentale",
+     "credits": 8,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT621",
+       "intitule": "Exploitation et maintenance des réseaux radio",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT622",
+       "intitule": "Conception et commissioning des sites radio",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT63",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT631",
+       "intitule": "Qualité de service et performance des réseaux",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT632",
+       "intitule": "Techniques de recherche d'emploi et de stage",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT64",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT641",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT65",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT651",
+       "intitule": "Insertion professionnelle (stage projet)",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "niveau": "ITT3",
+   "semestre": "S6",
+   "specialite": "RT",
+   "specialite_nom": "Réseaux et Télécoms",
+   "ues": [
+    {
+     "code": "IT61",
+     "categorie": "fondamentale",
+     "credits": 9,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT611",
+       "intitule": "Routage et interconnexion des réseaux et services",
+       "heures": {
+        "CM": 32,
+        "TD": 8,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT612",
+       "intitule": "Communications par fibres optiques",
+       "heures": {
+        "CM": 20,
+        "TD": 10,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT62",
+     "categorie": "fondamentale",
+     "credits": 8,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT621",
+       "intitule": "Exploitation et maintenance des systèmes de télécoms",
+       "heures": {
+        "CM": 20,
+        "TD": 0,
+        "TP": 20
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT622",
+       "intitule": "Génie civil dans les réseaux de télécoms",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 10
+       },
+       "ponderation": {
+        "CC": 20,
+        "TP": 20,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT63",
+     "categorie": "fondamentale",
+     "credits": 6,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT631",
+       "intitule": "Qualité de service et performance des réseaux",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      },
+      {
+       "code": "IT632",
+       "intitule": "Techniques de recherche d'emploi et de stage",
+       "heures": {
+        "CM": 14,
+        "TD": 6,
+        "TP": 0
+       },
+       "ponderation": {
+        "CC": 40,
+        "SN": 60
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT64",
+     "categorie": "transversale",
+     "credits": 2,
+     "valide_a": 10,
+     "ecs": [
+      {
+       "code": "IT641",
+       "intitule": "Discipline",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    },
+    {
+     "code": "IT65",
+     "categorie": "fondamentale",
+     "credits": 5,
+     "valide_a": 12,
+     "ecs": [
+      {
+       "code": "IT651",
+       "intitule": "Insertion professionnelle (stage projet, PFE)",
+       "heures": {
+        "CM": 0,
+        "TD": 0,
+        "TP": 0
+       },
+       "ponderation": {
+        "NOTE": 100
+       },
+       "note_minimale": 10
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
