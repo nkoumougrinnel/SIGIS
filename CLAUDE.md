@@ -87,6 +87,7 @@ docker-compose.yml  .env.example
 
 **Android**
 
+- Le projet Android est **créé par Android Studio**, pas par Claude Code : Germain le génère une fois (New Project → Empty Views Activity ; nom SIGIS ; package `cm.supptic.sigis` ; langage Java ; Minimum SDK API 24 ; emplacement `android/` à la racine du dépôt), le committe, puis Claude Code écrit le code dans `android/app/src/main/`. Ne pas modifier les versions de Gradle et du plugin Android choisies par Android Studio sans raison.
 - Adresse du serveur modifiable depuis l'écran de connexion (jamais `localhost`) ; trafic HTTP en clair autorisé pour le réseau local de démo.
 - Trois onglets : Notes, Documents, Profil. Pas d'inscription sur Android.
 
