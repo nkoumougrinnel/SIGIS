@@ -1,0 +1,145 @@
+niveau,semestre,specialite,code_ue,categorie,credits,valide_a,code_ec,intitule_ec,CM,TD,TP,ponderation,note_min_ec
+ITT1,S1,TC,IT11,fondamentale,5,10,IT111,Analyse 1,30,10,12,CC 20 · TP 20 · SN 60,10
+ITT1,S1,TC,IT11,fondamentale,5,10,IT112,Algèbre 1,20,10,0,CC 40 · SN 60,10
+ITT1,S1,TC,IT12,fondamentale,7,10,IT121,Optique,20,10,0,CC 40 · SN 60,10
+ITT1,S1,TC,IT12,fondamentale,7,10,IT122,Électromagnétisme et électrostatique,30,10,0,CC 40 · SN 60,10
+ITT1,S1,TC,IT12,fondamentale,7,10,IT123,Électrocinétique et circuits électriques,26,10,16,CC 20 · TP 20 · SN 60,10
+ITT1,S1,TC,IT13,fondamentale,7,12,IT131,Algorithmique et structures de données,20,10,0,CC 40 · SN 60,10
+ITT1,S1,TC,IT13,fondamentale,7,12,IT132,Programmation (langage C),20,6,14,CC 20 · TP 20 · SN 60,10
+ITT1,S1,TC,IT14,fondamentale,7,12,IT141,Concepts fondamentaux des réseaux informatiques,30,10,10,CC 20 · TP 20 · SN 60,10
+ITT1,S1,TC,IT14,fondamentale,7,12,IT142,Architecture des ordinateurs et systèmes d'exploitation,26,10,14,CC 20 · TP 20 · SN 60,10
+ITT1,S1,TC,IT15,transversale,4,10,IT151,Anglais / Français général 1,15,5,0,CC 40 · SN 60,10
+ITT1,S1,TC,IT15,transversale,4,10,IT152,Sport,0,0,20,NOTE 100,10
+ITT1,S1,TC,IT15,transversale,4,10,IT153,Éducation civique,0,0,20,NOTE 100,10
+ITT1,S2,TC,IT21,fondamentale,6,10,IT211,Analyse 2,30,10,14,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT21,fondamentale,6,10,IT212,Algèbre 2,30,10,0,CC 40 · SN 60,10
+ITT1,S2,TC,IT22,fondamentale,5,12,IT221,Électronique de base,20,10,14,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT22,fondamentale,5,12,IT222,Électronique des fonctions,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT23,fondamentale,7,12,IT231,Technologies et applications Web,20,6,14,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT23,fondamentale,7,12,IT232,Concepts des réseaux télécoms,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT23,fondamentale,7,12,IT233,Concepts fondamentaux en TAV,20,10,0,CC 40 · SN 60,10
+ITT1,S2,TC,IT24,fondamentale,3,12,IT240,Visite d'entreprise,0,0,0,NOTE 100,10
+ITT1,S2,TC,IT25,optionnelle,4,12,IT251,Circuits logiques et algèbre de Boole,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT25,optionnelle,4,12,IT252,Électrotechnique,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT1,S2,TC,IT26,transversale,3,10,IT261,Anglais / Français général 2,14,6,0,CC 40 · SN 60,10
+ITT1,S2,TC,IT26,transversale,3,10,IT262,Techniques d'expression,14,6,0,CC 40 · SN 60,10
+ITT1,S2,TC,IT27,transversale,2,10,IT271,Sport,0,0,20,NOTE 100,10
+ITT1,S2,TC,IT27,transversale,2,10,IT272,Discipline,0,0,0,NOTE 100,10
+ITT2,S3,TC,IT31,fondamentale,6,12,IT311,Traitement du signal,18,6,16,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT31,fondamentale,6,12,IT312,Antennes et propagation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT32,fondamentale,7,12,IT321,Microcontrôleur,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT32,fondamentale,7,12,IT322,Électronique de puissance,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT32,fondamentale,7,12,IT323,Énergie et protection des réseaux,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT33,fondamentale,5,12,IT331,Systèmes d'information et bases de données,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT33,fondamentale,5,12,IT332,Programmation orientée objet,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT34,fondamentale,6,12,IT341,Probabilités et statistiques,30,10,0,CC 40 · SN 60,10
+ITT2,S3,TC,IT34,fondamentale,6,12,IT342,Théorie des graphes et recherche opérationnelle,30,10,0,CC 40 · SN 60,10
+ITT2,S3,TC,IT35,transversale,4,10,IT351,Techniques de recherche documentaire,14,6,0,CC 40 · SN 60,10
+ITT2,S3,TC,IT35,transversale,4,10,IT352,Anglais / Français technique,14,6,0,CC 40 · SN 60,10
+ITT2,S3,TC,IT35,transversale,4,10,IT353,Introduction à la comptabilité,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S3,TC,IT36,transversale,2,10,IT361,Sport,0,0,20,NOTE 100,10
+ITT2,S3,TC,IT36,transversale,2,10,IT362,Discipline,0,0,0,NOTE 100,10
+ITT2,S4,IR,IT41,fondamentale,5,12,IT411,Asservissement et régulation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT41,fondamentale,5,12,IT412,Électronique des télécommunications,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT42,fondamentale,5,12,IT421,Techniques de commutation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT42,fondamentale,5,12,IT422,Signalisation et réseaux intelligents,30,10,0,CC 40 · SN 60,10
+ITT2,S4,IR,IT43,fondamentale,5,12,IT431,Protocoles d'applications,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT43,fondamentale,5,12,IT432,"Techniques et supports de transmission (FH, FO, satellite)",24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT44,fondamentale,5,12,IT441,Protocoles des réseaux informatiques,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT44,fondamentale,5,12,IT442,Bases de la sécurité des réseaux et systèmes,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,IR,IT45,optionnelle,5,10,IT451,Organisation des télécoms et TIC,14,6,0,CC 40 · SN 60,10
+ITT2,S4,IR,IT45,optionnelle,5,10,IT452,Anglais / Français professionnel,14,6,0,CC 40 · SN 60,10
+ITT2,S4,IR,IT45,optionnelle,5,10,IT453,Management,14,6,0,CC 40 · SN 60,10
+ITT2,S4,IR,IT46,transversale,2,10,IT461,Sport,0,0,20,NOTE 100,10
+ITT2,S4,IR,IT46,transversale,2,10,IT462,Discipline,0,0,0,NOTE 100,10
+ITT2,S4,IR,IT47,fondamentale,3,12,IT470,Stage en entreprise,0,0,0,NOTE 100,10
+ITT2,S4,RC,IT41,fondamentale,5,12,IT411,Asservissement et régulation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT41,fondamentale,5,12,IT412,Électronique des télécommunications,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT42,fondamentale,5,12,IT421,Techniques de commutation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT42,fondamentale,5,12,IT422,Signalisation et réseaux intelligents,30,10,0,CC 40 · SN 60,10
+ITT2,S4,RC,IT43,fondamentale,5,12,IT431,Architecture et fonctions des réseaux,32,8,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT43,fondamentale,5,12,IT432,"Techniques et supports de transmission (FH, FO, satellite)",24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT44,fondamentale,5,12,IT441,Protocoles des réseaux informatiques,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT44,fondamentale,5,12,IT442,Bases de la sécurité des réseaux et systèmes,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RC,IT45,optionnelle,5,10,IT451,Organisation des télécoms et TIC,14,6,0,CC 40 · SN 60,10
+ITT2,S4,RC,IT45,optionnelle,5,10,IT452,Anglais / Français professionnel,14,6,0,CC 40 · SN 60,10
+ITT2,S4,RC,IT45,optionnelle,5,10,IT453,Management,14,6,0,CC 40 · SN 60,10
+ITT2,S4,RC,IT46,transversale,2,10,IT461,Sport,0,0,20,NOTE 100,10
+ITT2,S4,RC,IT46,transversale,2,10,IT462,Discipline,0,0,0,NOTE 100,10
+ITT2,S4,RC,IT47,fondamentale,3,12,IT470,Stage professionnel,0,0,0,NOTE 100,10
+ITT2,S4,RT,IT41,fondamentale,5,12,IT411,Asservissement et régulation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT41,fondamentale,5,12,IT412,Électronique des télécommunications,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT42,fondamentale,5,12,IT421,Techniques de commutation,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT42,fondamentale,5,12,IT422,Signalisation et réseaux intelligents,30,10,0,CC 40 · SN 60,10
+ITT2,S4,RT,IT43,fondamentale,5,12,IT431,Architecture et fonctions des réseaux,32,8,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT43,fondamentale,5,12,IT432,"Techniques et supports de transmission (FH, FO, satellite)",24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT44,fondamentale,5,12,IT441,Protocoles des réseaux informatiques,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT44,fondamentale,5,12,IT442,Bases de la sécurité des réseaux et systèmes,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT2,S4,RT,IT45,optionnelle,5,10,IT451,Organisation des télécoms et TIC,14,6,0,CC 40 · SN 60,10
+ITT2,S4,RT,IT45,optionnelle,5,10,IT452,Anglais / Français professionnel,14,6,0,CC 40 · SN 60,10
+ITT2,S4,RT,IT45,optionnelle,5,10,IT453,Management,14,6,0,CC 40 · SN 60,10
+ITT2,S4,RT,IT46,transversale,2,10,IT461,Sport,0,0,20,NOTE 100,10
+ITT2,S4,RT,IT46,transversale,2,10,IT462,Discipline,0,0,0,NOTE 100,10
+ITT2,S4,RT,IT47,fondamentale,3,12,IT470,Stage professionnel,0,0,0,NOTE 100,10
+ITT3,S5,IR,IT51,fondamentale,6,12,IT511,Sécurité avancée des réseaux et systèmes,20,6,14,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT51,fondamentale,6,12,IT512,Administration des systèmes et réseaux,20,6,14,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT52,fondamentale,6,12,IT521,Programmation et applications réseaux,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT52,fondamentale,6,12,IT522,Applications client-serveur,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT52,fondamentale,6,12,IT523,Bases de données avancées et analyse des données,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT53,fondamentale,5,12,IT531,Systèmes embarqués temps réel,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT53,fondamentale,5,12,IT532,Développement de services et applications mobiles,20,6,14,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT54,fondamentale,6,12,IT541,Interaction homme-machine (IHM),14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT54,fondamentale,6,12,IT542,Cloud computing,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,IR,IT55,transversale,5,10,IT551,Anglais / Français professionnel et de spécialité,14,6,0,CC 40 · SN 60,10
+ITT3,S5,IR,IT55,transversale,5,10,IT552,Gestion des projets télécoms et TIC,24,6,0,CC 40 · SN 60,10
+ITT3,S5,IR,IT55,transversale,5,10,IT553,Réglementation et régulation des télécoms et TIC,24,6,0,CC 40 · SN 60,10
+ITT3,S5,IR,IT56,transversale,2,10,IT561,Sport,0,0,20,NOTE 100,10
+ITT3,S5,IR,IT56,transversale,2,10,IT562,Discipline,0,0,0,NOTE 100,10
+ITT3,S5,RC,IT51,fondamentale,6,12,IT511,Réseaux mobiles : principes et normes,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT51,fondamentale,6,12,IT512,Développement de services et applications mobiles,20,6,14,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT52,fondamentale,6,12,IT521,Système d'information géographique et cartographie,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT52,fondamentale,6,12,IT522,Programmation et applications réseaux,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT53,fondamentale,6,12,IT531,Systèmes de radiocommunications privées,24,6,0,CC 40 · SN 60,10
+ITT3,S5,RC,IT53,fondamentale,6,12,IT532,Optimisation et planification des réseaux,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT54,fondamentale,5,12,IT541,Évolution des réseaux et des services,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT54,fondamentale,5,12,IT542,Dimensionnement et optimisation des réseaux radiomobiles,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RC,IT55,transversale,5,10,IT551,Anglais / Français professionnel et de spécialité,14,6,0,CC 40 · SN 60,10
+ITT3,S5,RC,IT55,transversale,5,10,IT552,Gestion des projets télécoms et TIC,24,6,0,CC 40 · SN 60,10
+ITT3,S5,RC,IT55,transversale,5,10,IT553,Réglementation et régulation des télécoms et TIC,24,6,0,CC 40 · SN 60,10
+ITT3,S5,RC,IT56,transversale,2,10,IT561,Sport,0,0,20,NOTE 100,10
+ITT3,S5,RC,IT56,transversale,2,10,IT562,Discipline,0,0,0,NOTE 100,10
+ITT3,S5,RT,IT51,fondamentale,8,12,IT511,Technologies large bande,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT51,fondamentale,8,12,IT512,Évolution des réseaux et services,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT51,fondamentale,8,12,IT513,Optimisation et planification des réseaux,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT52,fondamentale,7,12,IT521,Étude et ingénierie des réseaux d'accès,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT52,fondamentale,7,12,IT522,Communications par satellite,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT53,fondamentale,8,12,IT531,PABX et réseaux PABX,20,6,14,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT53,fondamentale,8,12,IT532,Techniques avancées de multiplexage,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT53,fondamentale,8,12,IT533,"Étude et exploitation des systèmes de commutation (Alcatel, Ericsson)",20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S5,RT,IT54,transversale,5,10,IT541,Anglais / Français professionnel et de spécialité,14,6,0,CC 40 · SN 60,10
+ITT3,S5,RT,IT54,transversale,5,10,IT542,Gestion des projets télécoms et TIC,24,6,0,CC 40 · SN 60,10
+ITT3,S5,RT,IT54,transversale,5,10,IT543,Réglementation et régulation des télécoms et TIC,24,6,0,CC 40 · SN 60,10
+ITT3,S5,RT,IT55,transversale,2,10,IT551,Sport,0,0,20,NOTE 100,10
+ITT3,S5,RT,IT55,transversale,2,10,IT552,Discipline,0,0,0,NOTE 100,10
+ITT3,S6,IR,IT61,fondamentale,15,12,IT611,Routage et interconnexion des réseaux et services,32,8,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,IR,IT61,fondamentale,15,12,IT612,Génie logiciel,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,IR,IT62,fondamentale,8,10,IT621,Qualité de service et performance des réseaux,14,6,0,CC 40 · SN 60,10
+ITT3,S6,IR,IT62,fondamentale,8,10,IT622,Techniques de recherche d'emploi et de stage,14,6,0,CC 40 · SN 60,10
+ITT3,S6,IR,IT63,transversale,2,10,IT631,Discipline,0,0,0,NOTE 100,10
+ITT3,S6,IR,IT64,fondamentale,5,12,IT641,"Insertion professionnelle (stage projet, PFE)",0,0,0,NOTE 100,10
+ITT3,S6,RC,IT61,fondamentale,9,12,IT611,Routage et interconnexion des réseaux et services,32,8,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RC,IT61,fondamentale,9,12,IT612,Réseaux mobiles par satellite,24,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RC,IT62,fondamentale,8,12,IT621,Exploitation et maintenance des réseaux radio,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RC,IT62,fondamentale,8,12,IT622,Conception et commissioning des sites radio,14,6,0,CC 40 · SN 60,10
+ITT3,S6,RC,IT63,fondamentale,6,10,IT631,Qualité de service et performance des réseaux,14,6,0,CC 40 · SN 60,10
+ITT3,S6,RC,IT63,fondamentale,6,10,IT632,Techniques de recherche d'emploi et de stage,14,6,0,CC 40 · SN 60,10
+ITT3,S6,RC,IT64,transversale,2,10,IT641,Discipline,0,0,0,NOTE 100,10
+ITT3,S6,RC,IT65,fondamentale,5,12,IT651,Insertion professionnelle (stage projet),0,0,0,NOTE 100,10
+ITT3,S6,RT,IT61,fondamentale,9,12,IT611,Routage et interconnexion des réseaux et services,32,8,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RT,IT61,fondamentale,9,12,IT612,Communications par fibres optiques,20,10,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RT,IT62,fondamentale,8,12,IT621,Exploitation et maintenance des systèmes de télécoms,20,0,20,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RT,IT62,fondamentale,8,12,IT622,Génie civil dans les réseaux de télécoms,14,6,10,CC 20 · TP 20 · SN 60,10
+ITT3,S6,RT,IT63,fondamentale,6,10,IT631,Qualité de service et performance des réseaux,14,6,0,CC 40 · SN 60,10
+ITT3,S6,RT,IT63,fondamentale,6,10,IT632,Techniques de recherche d'emploi et de stage,14,6,0,CC 40 · SN 60,10
+ITT3,S6,RT,IT64,transversale,2,10,IT641,Discipline,0,0,0,NOTE 100,10
+ITT3,S6,RT,IT65,fondamentale,5,12,IT651,"Insertion professionnelle (stage projet, PFE)",0,0,0,NOTE 100,10
