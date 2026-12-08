@@ -1,12 +1,64 @@
-"""Sections et affectations (F04, F05). Etudiant, Inscription et LigneInscription viennent au lot 3 et 4.
+"""Étudiants, sections, affectations, inscriptions (F04, F05, F08, F09, F20, F24).
 
 Champs : docs/uml/02-classes.md.
 """
-from django.conf import settings
-from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
+import re
 
-from structure.models import EC, AnneeAcademique, Specialite
+from django.conf import settings
+from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
+from django.db import models
+from simple_history.models import HistoricalRecords
+
+from structure.models import EC, AnneeAcademique, Parametre, Specialite
+
+# Référentiel, partie 6 : année sur 2 chiffres + une lettre majuscule + numéro sur 3 chiffres (ex. 26T015).
+FORMAT_MATRICULE = re.compile(r"^\d{2}[A-Z]\d{3}$")
+
+
+class Etudiant(models.Model):
+    """Fiche étudiant, créée à la validation du dossier (RG-ADM-05) ou par import (F20)."""
+
+    utilisateur = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="etudiant")
+    # RG-ADM-05 : unique, immuable, jamais réattribué (la fiche n'est jamais supprimée : PROTECT partout).
+    matricule = models.CharField(
+        max_length=6,
+        unique=True,
+        validators=[RegexValidator(FORMAT_MATRICULE, "Format attendu : 2 chiffres, une lettre majuscule, 3 chiffres.")],
+    )
+    date_naissance = models.DateField("date de naissance")
+    photo = models.ImageField(upload_to="photos/", blank=True)
+
+    class Meta:
+        verbose_name = "étudiant"
+        ordering = ["utilisateur__nom", "utilisateur__prenoms"]
+
+    def __str__(self):
+        return f"{self.matricule} {self.utilisateur.nom_complet}"
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            ancien = Etudiant.objects.filter(pk=self.pk).values_list("matricule", flat=True).first()
+            if ancien and ancien != self.matricule:
+                raise ValueError("Le matricule est immuable (RG-ADM-05).")
+        super().save(*args, **kwargs)
+
+
+def prochain_matricule(annee_civile):
+    """Matricule suivant pour l'année civile donnée (RG-ADM-05, T-CAL-13).
+
+    À appeler dans une transaction qui a verrouillé l'année académique
+    (select_for_update), pour que deux validations simultanées ne prennent pas le même numéro.
+    La lettre est le paramètre « matricule_lettre ».
+    """
+    prefixe = f"{annee_civile % 100:02d}"
+    lettre = Parametre.valeur_de("matricule_lettre")
+    numeros = [
+        int(m[3:]) for m in Etudiant.objects.filter(matricule__startswith=prefixe).values_list("matricule", flat=True)
+    ]
+    numero = max(numeros, default=0) + 1
+    if numero > 999:
+        raise ValueError("Plus aucun numéro de matricule disponible pour cette année.")
+    return f"{prefixe}{lettre}{numero:03d}"
 
 
 class Section(models.Model):
@@ -60,3 +112,71 @@ class Affectation(models.Model):
 
     def __str__(self):
         return f"{self.ec.code} · {self.section} · {self.enseignant}"
+
+
+class Inscription(models.Model):
+    """Inscription annuelle (RG-INS-01 : une par étudiant et par année ; RG-INS-04 : historisée)."""
+
+    class Statut(models.TextChoices):
+        PROPOSEE = "PROPOSEE", "Proposée"
+        CONFIRMEE = "CONFIRMEE", "Confirmée"
+        VALIDEE = "VALIDEE", "Validée"
+
+    class Decision(models.TextChoices):
+        ADMIS = "ADMIS", "Admis"
+        ADMIS_AVEC_DETTE = "ADMIS_AVEC_DETTE", "Admis avec dette"
+        REDOUBLE = "REDOUBLE", "Redouble"
+
+    etudiant = models.ForeignKey(Etudiant, on_delete=models.PROTECT, related_name="inscriptions")
+    annee = models.ForeignKey(AnneeAcademique, on_delete=models.PROTECT, related_name="inscriptions")
+    specialite = models.ForeignKey(Specialite, on_delete=models.PROTECT, related_name="inscriptions")
+    niveau = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(3)])
+    classe = models.ForeignKey(
+        Section, on_delete=models.PROTECT, null=True, blank=True, related_name="inscriptions_classe"
+    )
+    groupe_tp = models.ForeignKey(
+        Section, on_delete=models.PROTECT, null=True, blank=True, related_name="inscriptions_groupe_tp"
+    )
+    statut = models.CharField(max_length=9, choices=Statut.choices, default=Statut.PROPOSEE)
+    decision = models.CharField(max_length=16, choices=Decision.choices, null=True, blank=True)
+
+    history = HistoricalRecords()
+
+    class Meta:
+        verbose_name = "inscription"
+        ordering = ["-annee__date_debut", "id"]
+        constraints = [models.UniqueConstraint(fields=["etudiant", "annee"], name="une_inscription_par_annee")]
+
+    def __str__(self):
+        return f"{self.etudiant.matricule} {self.annee} ITT{self.niveau}"
+
+    @classmethod
+    def proposer(cls, etudiant, annee, niveau, specialite):
+        """Crée l'inscription proposée et ses lignes (RG-INS-02 : EC du programme du niveau et de la spécialité).
+
+        Le programme d'un niveau couvre ses deux semestres ; les UE du tronc commun
+        s'y ajoutent pour une spécialité (ITT2 : S3 en tronc commun, S4 dans la spécialité).
+        Les EC en dette s'ajouteront à la clôture (lot 5, RG-VAL-08).
+        """
+        inscription = cls.objects.create(etudiant=etudiant, annee=annee, niveau=niveau, specialite=specialite)
+        semestres = (2 * niveau - 1, 2 * niveau)
+        codes = {specialite.code, Specialite.Code.TC}
+        ecs = EC.objects.filter(ue__semestre__in=semestres, ue__specialite__code__in=codes)
+        LigneInscription.objects.bulk_create(LigneInscription(inscription=inscription, ec=ec) for ec in ecs)
+        return inscription
+
+
+class LigneInscription(models.Model):
+    """Un EC suivi dans l'inscription ; en_dette s'il est repris d'une année précédente (RG-VAL-08)."""
+
+    inscription = models.ForeignKey(Inscription, on_delete=models.CASCADE, related_name="lignes")
+    ec = models.ForeignKey(EC, on_delete=models.PROTECT, related_name="lignes_inscription")
+    en_dette = models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name = "ligne d'inscription"
+        ordering = ["ec__ue__semestre", "ec__ue__code", "ec__code"]
+        constraints = [models.UniqueConstraint(fields=["inscription", "ec"], name="un_ec_par_inscription")]
+
+    def __str__(self):
+        return f"{self.inscription} · {self.ec.code}"

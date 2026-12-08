@@ -22,12 +22,18 @@ class ConnexionSerializer(serializers.Serializer):
     mot_de_passe = serializers.CharField(trim_whitespace=False, write_only=True)
 
     def validate(self, attrs):
-        # Lot 3 : un identifiant sans « @ » sera cherché parmi les matricules (Etudiant).
+        identifiant = attrs["identifiant"].strip()
+        if "@" not in identifiant:
+            # F01 : un identifiant sans « @ » est un matricule d'étudiant (ex. 25T014).
+            from scolarite.models import Etudiant
+
+            etudiant = Etudiant.objects.select_related("utilisateur").filter(matricule__iexact=identifiant).first()
+            identifiant = etudiant.utilisateur.email if etudiant else ""
         utilisateur = authenticate(
             self.context.get("request"),
-            email=attrs["identifiant"].strip(),
+            email=identifiant,
             password=attrs["mot_de_passe"],
-        )
+        ) if identifiant else None
         if utilisateur is None:
             # Même message que le compte soit inconnu, désactivé ou le mot de passe faux.
             raise AuthenticationFailed("Identifiant ou mot de passe incorrect.", code="identifiants_invalides")

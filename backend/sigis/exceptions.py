@@ -26,6 +26,18 @@ class Conflit(APIException):
     default_detail = "Cette action est impossible dans l'état actuel."
 
 
+class DonneesInvalides(ValidationError):
+    """400 avec erreurs par champ ET un code et un message globaux choisis par l'appelant.
+
+    Ex. docs/api.md, PUT /affectations/{id}/notes/ : ``{"code": "notes_invalides", "detail": ..., "erreurs": {...}}``.
+    """
+
+    def __init__(self, erreurs, detail="Certaines données sont invalides.", code="donnees_invalides"):
+        super().__init__(erreurs)
+        self.code_global = code
+        self.message_global = detail
+
+
 def _aplatir(erreurs, prefixe=""):
     """Transforme les erreurs imbriquées de DRF en ``{"chemin.du[0].champ": [messages]}``."""
     resultat = {}
@@ -76,6 +88,10 @@ def gestionnaire_exceptions(exc, context):
             },
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
+
+    if isinstance(exc, DonneesInvalides):
+        response.data = {"code": exc.code_global, "detail": exc.message_global, "erreurs": _aplatir(exc.detail)}
+        return response
 
     if isinstance(exc, ValidationError):
         # Une ValidationError levée avec un seul message, sans champ, garde ce message.

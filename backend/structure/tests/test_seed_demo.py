@@ -2,7 +2,9 @@
 import pytest
 from django.core.management import call_command
 
+from admission.models import Candidature, VagueAdmission
 from comptes.models import Role, Utilisateur
+from scolarite.models import Etudiant
 from scolarite.models import Affectation, Section
 from structure.management.commands.seed_demo import MOT_DE_PASSE_DEMO
 from structure.models import EC, UE, AnneeAcademique, Composante, Periode
@@ -12,6 +14,9 @@ pytestmark = pytest.mark.django_db
 
 def _comptages():
     return (
+        VagueAdmission.objects.count(),
+        Candidature.objects.count(),
+        Etudiant.objects.count(),
         UE.objects.count(),
         EC.objects.count(),
         Composante.objects.count(),
@@ -65,3 +70,17 @@ def test_programme_s1_visible_apres_seed(client_de):
 
     assert reponse.status_code == 200
     assert [ue["code"] for ue in reponse.json()["results"]] == ["IT11", "IT12", "IT13", "IT14", "IT15"]
+
+
+def test_seed_demo_admission_et_etudiante(client):
+    call_command("seed_demo", stdout=open("/dev/null", "w"))
+
+    assert VagueAdmission.en_cours().code_acces == "ADM-7K4Q-29"
+    soumis = Candidature.objects.get(utilisateur__email="kevin.owona@exemple.cm")
+    assert soumis.statut == Candidature.Statut.SOUMIS
+    assert soumis.pieces.count() == 4
+    inscription = Etudiant.objects.get(matricule="25T014").inscriptions.get()
+    assert (inscription.classe.nom, inscription.groupe_tp.nom, inscription.statut) == ("A", "G2", "VALIDEE")
+    assert inscription.lignes.count() == EC.objects.filter(ue__semestre__in=[1, 2]).count()
+    reponse = client.post("/api/v1/auth/token/", {"identifiant": "25T014", "mot_de_passe": MOT_DE_PASSE_DEMO})
+    assert reponse.status_code == 200

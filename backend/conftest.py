@@ -14,6 +14,12 @@ def _hachage_rapide(settings):
     settings.PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
 
+@pytest.fixture(autouse=True)
+def _media_temporaire(settings, tmp_path):
+    """Les fichiers déposés pendant les tests ne vont jamais dans le vrai MEDIA_ROOT."""
+    settings.MEDIA_ROOT = tmp_path / "media"
+
+
 @pytest.fixture
 def client():
     return APIClient()
