@@ -51,6 +51,17 @@ class AnneeAcademique(models.Model):
             self.statut = self.Statut.ACTIVE
             self.save(update_fields=["statut"])
 
+    def cloturer(self):
+        """Active → Clôturée (F22, RG-VAL-09). Appelé par resultats.cloture, qui fige les résultats."""
+        if self.statut != self.Statut.ACTIVE:
+            raise Conflit("Seule l'année active peut être clôturée.", code="annee_non_active")
+        self.statut = self.Statut.CLOTUREE
+        self.save(update_fields=["statut"])
+
+    def suivante(self):
+        """L'année qui suit celle-ci (la première qui commence après sa fin), ou None."""
+        return AnneeAcademique.objects.filter(date_debut__gt=self.date_fin).order_by("date_debut").first()
+
 
 class Periode(models.Model):
     """Période ouverte et fermée par la scolarité (F18)."""

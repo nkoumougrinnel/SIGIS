@@ -88,6 +88,20 @@ NOTES_S1 = {
 }
 # IT141 : CC et TP soumises, SN en brouillon (maquettes Mes-affectations et Enseignant-saisie).
 EC_EN_COURS = "IT141"
+
+# Lot 5 · scénario 7 (clôture et dette) : année entière publiée, 48 crédits sur 60.
+# IT12 (7 cr) et IT22 (5 cr) non validées, leurs EC sous la note minimale → repris en dette.
+ETUDIANT_DETTE = {
+    "email": "serge.onana@exemple.cm",
+    "nom": "ONANA BELINGA",
+    "prenoms": "Serge Patrick",
+    "matricule": "25T031",
+    "date_naissance": date(2006, 4, 15),
+    "classe": "B",
+    "groupe_tp": "G3",
+}
+NOTES_DETTE = {"IT121": "8", "IT122": "8", "IT123": "8", "IT221": "9", "IT222": "9"}  # les autres EC : 12
+ANNEE_SUIVANTE = ("2027-2028", date(2027, 9, 13), date(2028, 7, 14))
 # Fichier PDF minimal servant de pièce de démonstration.
 PDF_DEMO = b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 
@@ -150,6 +164,8 @@ class Command(BaseCommand):
             self._etudiante(annee, sections)
             self._camarades(annee, sections)
             self._notes(annee)
+            self._etudiant_dette(annee, sections)
+            self._annee_suivante()
         self.stdout.write(self.style.SUCCESS(f"Programme chargé depuis {chemin} : {nb_ue} UE, {nb_ec} EC."))
         self.stdout.write(f"Année {annee.libelle} ({annee.get_statut_display()}), {len(sections)} sections ITT1, {nb_aff} affectations.")
         self.stdout.write("Comptes de démo (personnes fictives), mot de passe commun : " + MOT_DE_PASSE_DEMO)
@@ -158,6 +174,10 @@ class Command(BaseCommand):
         self.stdout.write(f"  {'Candidat':<15} " + ", ".join(c[0] for c in CANDIDATS))
         self.stdout.write(f"  {'Étudiant':<15} {ETUDIANTE['email']} ou matricule {ETUDIANTE['matricule']}")
         self.stdout.write(f"  {'Étudiants':<15} matricules " + ", ".join(c[0] for c in CAMARADES) + " (classe A)")
+        self.stdout.write(
+            f"  {'Scénario 7':<15} {ETUDIANT_DETTE['email']} ou matricule {ETUDIANT_DETTE['matricule']} "
+            "(48 crédits : admis avec dette à la clôture)"
+        )
         self.stdout.write("Un compte déjà présent garde son mot de passe actuel.")
         etat = "ouverte" if vague.ouverte else "fermée"
         self.stdout.write(f"Code d'accès de la vague d'admission ({etat}) : {vague.code_acces}")
@@ -341,3 +361,30 @@ class Command(BaseCommand):
                         note.statut = Note.Statut.PUBLIEE
                         note.publiee_le = maintenant
                 note.save()
+
+    def _etudiant_dette(self, annee, sections):
+        """Scénario 7 : toutes les notes de l'année publiées, 48 crédits (RG-VAL-07, RG-VAL-08)."""
+        d = ETUDIANT_DETTE
+        self._inscrire(annee, sections, d["email"], d["nom"], d["prenoms"], d["matricule"], d["date_naissance"],
+                       d["classe"], d["groupe_tp"])
+        maintenant = timezone.now()
+        lignes = LigneInscription.objects.filter(
+            inscription__annee=annee, inscription__etudiant__matricule=d["matricule"]
+        ).select_related("ec").prefetch_related("ec__composantes")
+        for ligne in lignes:
+            for composante in ligne.ec.composantes.all():
+                Note.objects.get_or_create(
+                    ligne=ligne,
+                    type=composante.type,
+                    defaults={
+                        "valeur": Decimal(NOTES_DETTE.get(ligne.ec.code, "12")),
+                        "statut": Note.Statut.PUBLIEE,
+                        "soumise_le": maintenant,
+                        "publiee_le": maintenant,
+                    },
+                )
+
+    def _annee_suivante(self):
+        """2027-2028 en préparation (maquette Admin-annee) : la clôture y propose les inscriptions."""
+        libelle, debut, fin = ANNEE_SUIVANTE
+        AnneeAcademique.objects.get_or_create(libelle=libelle, defaults={"date_debut": debut, "date_fin": fin})

@@ -17,10 +17,13 @@ def _nombre(valeur):
     return None if valeur is None else float(valeur)
 
 
-def resultats_semestre(inscription, semestre, publiees_seulement=True):
+def resultats_semestre(inscription, semestre, publiees_seulement=True, avant_rattrapage=False):
     """Résultats d'un semestre pour une inscription : EC, UE, moyenne, crédits, rattrapage.
 
     Forme alignée sur docs/api.md, GET /etudiants/moi/resultats/.
+    ``avant_rattrapage`` : ignore les notes de rattrapage, pour juger l'éligibilité (RG-VAL-06).
+    Seules les lignes du semestre comptent ; les EC en dette d'un niveau antérieur restent
+    rattachés au semestre de leur UE.
     """
     note_eliminatoire = Parametre.valeur_de("note_eliminatoire")
     lignes = list(
@@ -32,6 +35,8 @@ def resultats_semestre(inscription, semestre, publiees_seulement=True):
     notes = Note.objects.filter(ligne__in=lignes)
     if publiees_seulement:
         notes = notes.filter(statut=Note.Statut.PUBLIEE)
+    if avant_rattrapage:
+        notes = notes.exclude(type=Note.Type.RATTRAPAGE)
     notes_par_ligne = defaultdict(dict)
     for note in notes:
         notes_par_ligne[note.ligne_id][note.type] = note

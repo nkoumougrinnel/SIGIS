@@ -122,7 +122,7 @@ class AffectationViewSet(mixins.ListModelMixin, mixins.CreateModelMixin, mixins.
 
     def perform_destroy(self, affectation):
         lignes = notes_services.lignes_de_la_section(affectation.ec, affectation.section)
-        types = notes_services.types_de_l_affectation(affectation)
+        types = notes_services.types_de_l_affectation(affectation, avec_rattrapage=True)
         if Note.objects.filter(ligne__in=lignes, type__in=types).exists():
             raise Conflit("Des notes ont déjà été saisies pour cette affectation.", code="notes_saisies")
         affectation.delete()
@@ -141,6 +141,16 @@ def avancement(affectation):
         }
         for note in notes.values():
             derniere = max(filter(None, [derniere, note.modifiee_le]), default=None)
+    if notes_services.Note.Type.RATTRAPAGE in notes_services.types_de_l_affectation(affectation, avec_rattrapage=True):
+        # F21 : la feuille de rattrapage n'apparaît que si des étudiants y sont éligibles (RG-VAL-06).
+        eligibles = notes_services.lignes_eligibles_au_rattrapage(lignes)
+        if eligibles:
+            notes = notes_services.notes_de_la_feuille(eligibles, "RATTRAPAGE")
+            composantes["RATTRAPAGE"] = {
+                "statut": notes_services.statut_des_notes(notes.values()),
+                "saisies": sum(1 for n in notes.values() if n.saisie),
+                "effectif": len(eligibles),
+            }
     ec = affectation.ec
     return {
         "id": affectation.id,
