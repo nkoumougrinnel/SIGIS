@@ -7,8 +7,10 @@ import re
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
+from django.utils import timezone
 from simple_history.models import HistoricalRecords
 
+from sigis.exceptions import Conflit
 from structure.models import EC, AnneeAcademique, Parametre, Specialite
 
 # Référentiel, partie 6 : année sur 2 chiffres + une lettre majuscule + numéro sur 3 chiffres (ex. 26T015).
@@ -150,20 +152,81 @@ class Inscription(models.Model):
     def __str__(self):
         return f"{self.etudiant.matricule} {self.annee} ITT{self.niveau}"
 
-    @classmethod
-    def proposer(cls, etudiant, annee, niveau, specialite):
-        """Crée l'inscription proposée et ses lignes (RG-INS-02 : EC du programme du niveau et de la spécialité).
+    @staticmethod
+    def ecs_du_programme(niveau, specialite):
+        """RG-INS-02 : EC du programme du niveau et de la spécialité.
 
         Le programme d'un niveau couvre ses deux semestres ; les UE du tronc commun
         s'y ajoutent pour une spécialité (ITT2 : S3 en tronc commun, S4 dans la spécialité).
+        """
+        semestres = (2 * niveau - 1, 2 * niveau)
+        codes = {specialite.code, Specialite.Code.TC}
+        return EC.objects.filter(ue__semestre__in=semestres, ue__specialite__code__in=codes)
+
+    @classmethod
+    def proposer(cls, etudiant, annee, niveau, specialite):
+        """Crée l'inscription proposée et ses lignes (RG-INS-02).
+
         Les EC en dette s'ajouteront à la clôture (lot 5, RG-VAL-08).
         """
         inscription = cls.objects.create(etudiant=etudiant, annee=annee, niveau=niveau, specialite=specialite)
-        semestres = (2 * niveau - 1, 2 * niveau)
-        codes = {specialite.code, Specialite.Code.TC}
-        ecs = EC.objects.filter(ue__semestre__in=semestres, ue__specialite__code__in=codes)
+        ecs = cls.ecs_du_programme(niveau, specialite)
         LigneInscription.objects.bulk_create(LigneInscription(inscription=inscription, ec=ec) for ec in ecs)
         return inscription
+
+    def _verifier_annee_ouverte(self):
+        if self.annee.statut == AnneeAcademique.Statut.CLOTUREE:
+            raise Conflit("L'année est clôturée.", code="annee_cloturee")
+
+    def confirmer(self):
+        """Proposée → Confirmée par l'étudiant (RG-INS-03) ; 409 si la période d'inscription est fermée."""
+        from structure.models import Periode
+
+        if self.statut != self.Statut.PROPOSEE:
+            raise Conflit("Seule une inscription proposée peut être confirmée.", code="statut_incompatible")
+        maintenant = timezone.now()
+        ouverte = Periode.objects.filter(
+            annee_id=self.annee_id, type=Periode.Type.INSCRIPTION, ouverte=True, debut__lte=maintenant, fin__gte=maintenant
+        ).exists()
+        if not ouverte:
+            raise Conflit("La période d'inscription est fermée.", code="periode_fermee")
+        self.statut = self.Statut.CONFIRMEE
+        self.save()
+
+    def valider(self):
+        """Confirmée → Validée par la scolarité (F09) ; 409 si l'inscription n'est pas confirmée."""
+        if self.statut != self.Statut.CONFIRMEE:
+            raise Conflit("L'inscription n'est pas confirmée.", code="inscription_non_confirmee")
+        self.statut = self.Statut.VALIDEE
+        self.save()
+
+    def placer(self, **champs):
+        """Placement par la scolarité (F04, RG-INS-03) : spécialité, classe, groupe de TP. Historisé (RG-INS-04)."""
+        self._verifier_annee_ouverte()
+        nouvelle_specialite = champs.get("specialite")
+        for champ, valeur in champs.items():
+            setattr(self, champ, valeur)
+        self.save()
+        if nouvelle_specialite is not None:
+            self.synchroniser_lignes()
+
+    def synchroniser_lignes(self):
+        """RG-INS-02 après un changement de spécialité : les lignes suivent le programme.
+
+        Les EC en dette sont gardés ; un EC qui a déjà des notes ne peut pas être retiré (409).
+        """
+        attendus = set(self.ecs_du_programme(self.niveau, self.specialite).values_list("id", flat=True))
+        a_retirer = self.lignes.filter(en_dette=False).exclude(ec_id__in=attendus)
+        if a_retirer.filter(notes__isnull=False).exists():
+            raise Conflit(
+                "Changement de spécialité impossible : des notes existent pour des EC de l'ancien programme.",
+                code="notes_saisies",
+            )
+        a_retirer.delete()
+        presents = set(self.lignes.values_list("ec_id", flat=True))
+        LigneInscription.objects.bulk_create(
+            LigneInscription(inscription=self, ec_id=ec_id) for ec_id in attendus - presents
+        )
 
 
 class LigneInscription(models.Model):

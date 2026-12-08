@@ -84,3 +84,24 @@ def test_seed_demo_admission_et_etudiante(client):
     assert inscription.lignes.count() == EC.objects.filter(ue__semestre__in=[1, 2]).count()
     reponse = client.post("/api/v1/auth/token/", {"identifiant": "25T014", "mot_de_passe": MOT_DE_PASSE_DEMO})
     assert reponse.status_code == 200
+
+
+def test_seed_demo_notes_coherentes_avec_les_maquettes():
+    """Mes-notes : IT11 10,60 validée par compensation, IT12 9,50 avec 2 EC au rattrapage ;
+    toutes notes comprises (IT141 en cours de saisie), semestre 11,86 et 23 crédits sur 30."""
+    from resultats.services import resultats_semestre
+
+    call_command("seed_demo", stdout=open("/dev/null", "w"))
+    call_command("seed_demo", stdout=open("/dev/null", "w"))
+    inscription = Etudiant.objects.get(matricule="25T014").inscriptions.get()
+
+    publiees = resultats_semestre(inscription, 1)
+    ues = {ue["code"]: ue for ue in publiees["ues"]}
+    assert (ues["IT11"]["moyenne"], ues["IT11"]["validee"]) == (10.6, True)
+    assert (ues["IT12"]["moyenne"], ues["IT12"]["validee"]) == (9.5, False)
+    assert publiees["rattrapage"]["ecs"] == ["IT122", "IT123"]
+    assert ues["IT14"]["complete"] is False  # IT141 : SN en brouillon, CC et TP soumises
+
+    toutes = resultats_semestre(inscription, 1, publiees_seulement=False)
+    assert toutes["moyenne"] == 11.86
+    assert toutes["credits"] == {"acquis": 23, "total": 30}

@@ -9,6 +9,7 @@ api_v1 = [
     path("", include("structure.urls")),
     path("", include("scolarite.urls")),
     path("", include("admission.urls")),
+    path("", include("notes.urls")),
 ]
 
 urlpatterns = [
