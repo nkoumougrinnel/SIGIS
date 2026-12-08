@@ -1,5 +1,8 @@
 import {
+  CalendarDays,
   LayoutDashboard,
+  Link2,
+  Network,
   UserRound,
   UsersRound,
   type LucideIcon,
@@ -21,6 +24,9 @@ export type EntreeMenu = {
 const entrees: EntreeMenu[] = [
   { libelle: "Tableau de bord", chemin: "/", icone: LayoutDashboard },
   // Administrateur (maquettes Admin-*)
+  { libelle: "Année académique", chemin: "/annee", icone: CalendarDays, roles: ["ADMIN"] },
+  { libelle: "Structure pédagogique", chemin: "/structure", icone: Network, roles: ["ADMIN"] },
+  { libelle: "Affectations", chemin: "/affectations", icone: Link2, roles: ["ADMIN"] },
   { libelle: "Comptes du personnel", chemin: "/comptes", icone: UsersRound, roles: ["ADMIN"] },
 ];
 

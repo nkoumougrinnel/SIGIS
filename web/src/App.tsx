@@ -1,6 +1,9 @@
 import { Route, Routes } from "react-router";
 import { CadreApplication } from "@/components/cadre/CadreApplication";
 import { RouteConnectee, RoutePublique, RouteRole } from "@/components/Gardes";
+import { Affectations } from "@/pages/admin/Affectations";
+import { AnneeAcademique } from "@/pages/admin/AnneeAcademique";
+import { Structure } from "@/pages/admin/Structure";
 import { ComptesPersonnel } from "@/pages/ComptesPersonnel";
 import { Connexion } from "@/pages/Connexion";
 import { MonCompte } from "@/pages/MonCompte";
@@ -25,6 +28,9 @@ export function App() {
           <Route path="mon-compte" element={<MonCompte />} />
 
           <Route element={<RouteRole roles={["ADMIN"]} />}>
+            <Route path="annee" element={<AnneeAcademique />} />
+            <Route path="structure" element={<Structure />} />
+            <Route path="affectations" element={<Affectations />} />
             <Route path="comptes" element={<ComptesPersonnel />} />
           </Route>
 
