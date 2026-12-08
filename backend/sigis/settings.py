@@ -154,6 +154,8 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "SEARCH_PARAM": "q",
+    # docs/api.md : notes et moyennes en nombres (13.75), pas en chaînes.
+    "COERCE_DECIMAL_TO_STRING": False,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # docs/api.md : toutes les erreurs au format {code, detail, erreurs}.
     "EXCEPTION_HANDLER": "sigis.exceptions.gestionnaire_exceptions",
@@ -173,6 +175,10 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "RoleEnum": "comptes.models.Role",
         "RolePersonnelEnum": "comptes.models.CHOIX_ROLES_PERSONNEL",
+        "TypePeriodeEnum": "structure.models.Periode.Type",
+        "TypeComposanteEnum": "structure.models.Composante.Type",
+        "TypeSectionEnum": "scolarite.models.Section.Type",
+        "CodeSpecialiteEnum": "structure.models.Specialite.Code",
     },
 }
 
