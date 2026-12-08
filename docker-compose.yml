@@ -25,6 +25,8 @@ services:
       DJANGO_MEDIA_ROOT: /app/media
     volumes:
       - media:/app/media
+      # Programme officiel ITT lu par `manage.py seed_demo`.
+      - ./data:/app/data:ro
     depends_on:
       db:
         condition: service_healthy
