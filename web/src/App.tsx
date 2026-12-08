@@ -6,6 +6,8 @@ import { AnneeAcademique } from "@/pages/admin/AnneeAcademique";
 import { Structure } from "@/pages/admin/Structure";
 import { ComptesPersonnel } from "@/pages/ComptesPersonnel";
 import { Connexion } from "@/pages/Connexion";
+import { MesAffectations } from "@/pages/enseignant/MesAffectations";
+import { SaisieNotes } from "@/pages/enseignant/SaisieNotes";
 import { MonCompte } from "@/pages/MonCompte";
 import { PageIntrouvable } from "@/pages/PageIntrouvable";
 import { Cloture } from "@/pages/scolarite/Cloture";
@@ -53,6 +55,11 @@ export function App() {
             <Route path="periodes" element={<Periodes />} />
             <Route path="code-acces" element={<CodeAcces />} />
             <Route path="cloture" element={<Cloture />} />
+          </Route>
+
+          <Route element={<RouteRole roles={["ENSEIGNANT"]} />}>
+            <Route path="mes-affectations" element={<MesAffectations />} />
+            <Route path="mes-affectations/:id" element={<SaisieNotes />} />
           </Route>
 
           <Route path="*" element={<PageIntrouvable />} />

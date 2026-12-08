@@ -41,6 +41,8 @@ const entrees: EntreeMenu[] = [
   { libelle: "Périodes", chemin: "/periodes", icone: CalendarDays, roles: ["SCOLARITE"] },
   { libelle: "Code d'accès", chemin: "/code-acces", icone: KeyRound, roles: ["SCOLARITE"] },
   { libelle: "Clôture", chemin: "/cloture", icone: Lock, roles: ["SCOLARITE"] },
+  // Enseignant
+  { libelle: "Mes affectations", chemin: "/mes-affectations", icone: BookOpen, roles: ["ENSEIGNANT"] },
 ];
 
 export function entreesDuRole(role: Role | undefined): EntreeMenu[] {
