@@ -1,0 +1,42 @@
+# SIGIS : les trois tiers sur le PC serveur (docs/uml/06-deploiement.md).
+#   db  : PostgreSQL 16 (tier données)
+#   api : Django REST + Gunicorn (tier métier)
+#   web : nginx, sert le client React et relaie /api vers api (port 80 exposé)
+# Préalable : cp .env.example .env
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DJANGO_MEDIA_ROOT: /app/media
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "${SIGIS_PORT:-80}:80"
+    depends_on:
+      - api
+
+volumes:
+  db:
+  media:
