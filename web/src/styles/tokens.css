@@ -1,0 +1,143 @@
+/* Fichier généré par scripts/generer-tokens.mjs depuis docs/design-system/tokens.json
+   (version 3). Ne pas modifier à la main : lancer `npm run tokens`. */
+
+@theme static {
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-h1--font-weight: 700;
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h2--font-weight: 700;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h3--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 600;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+  --spacing: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(11,22,34,0.08);
+  --shadow-md: 0 4px 12px rgba(11,22,34,0.12);
+  --sidebar-width: 240px;
+  --topbar-height: 64px;
+  --content-max: 1200px;
+  --control-height: 44px;
+  --row-height: 44px;
+  --spacing-sidebar: var(--sidebar-width);
+  --spacing-topbar: var(--topbar-height);
+  --spacing-control: var(--control-height);
+  --spacing-row: var(--row-height);
+  --container-content: var(--content-max);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --ink: #17325C;
+  --text: #334155;
+  --text-muted: #475569;
+  --brand: #1F8A8A;
+  --logo: #1F8A8A;
+  --action: #187373;
+  --action-hover: #125B5B;
+  --on-action: #FFFFFF;
+  --focus-ring: #1F8A8A;
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #B45309;
+  --warning-bg: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --nav-bg: #187373;
+  --nav-border: #187373;
+  --nav-text: #E6F2F2;
+  --nav-text-active: #FFFFFF;
+  --nav-active-bg: #125B5B;
+  --nav-indicator: #FFFFFF;
+  --neutral-bg: #F1F5F9;
+  --action-subtle: #E6F2F2;
+  --text-disabled: #94A3B8;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0B1622;
+  --surface: #13212F;
+  --border: #1E3142;
+  --ink: #EEF4F8;
+  --text: #CBD5E1;
+  --text-muted: #A9BACB;
+  --brand: #1F8A8A;
+  --logo: #FFFFFF;
+  --action: #3FBDB6;
+  --action-hover: #5FD0C9;
+  --on-action: #0B1622;
+  --focus-ring: #3FBDB6;
+  --success: #4ADE80;
+  --success-bg: #123A2A;
+  --warning: #FBBF24;
+  --warning-bg: #3A2E0F;
+  --danger: #F87171;
+  --danger-bg: #3B1717;
+  --nav-bg: #0F1D2C;
+  --nav-border: #1E3142;
+  --nav-text: #CBD5E1;
+  --nav-text-active: #FFFFFF;
+  --nav-active-bg: #1B3550;
+  --nav-indicator: #3FBDB6;
+  --neutral-bg: #1A2B3D;
+  --action-subtle: #123737;
+  --text-disabled: #5B6B7C;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-brand: var(--brand);
+  --color-logo: var(--logo);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-border: var(--nav-border);
+  --color-nav-text: var(--nav-text);
+  --color-nav-text-active: var(--nav-text-active);
+  --color-nav-active-bg: var(--nav-active-bg);
+  --color-nav-indicator: var(--nav-indicator);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-action-subtle: var(--action-subtle);
+  --color-text-disabled: var(--text-disabled);
+}

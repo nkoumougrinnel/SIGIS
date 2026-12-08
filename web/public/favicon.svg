@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SIGIS">
+  <rect width="256" height="256" rx="56" fill="#1F8A8A"/>
+  <rect x="60" y="130" width="136" height="42" rx="11" fill="#FFFFFF"/>
+  <rect x="60" y="182" width="136" height="42" rx="11" fill="#FFFFFF"/>
+  <circle cx="84" cy="151" r="8" fill="#1F8A8A"/>
+  <circle cx="84" cy="203" r="8" fill="#1F8A8A"/>
+  <rect x="142" y="147" width="36" height="8" rx="4" fill="#CFEDEA"/>
+  <rect x="142" y="199" width="36" height="8" rx="4" fill="#CFEDEA"/>
+  <path d="M90 96 L166 96 L166 130 L90 130 Z" fill="#CFEDEA"/>
+  <path d="M30 86 L128 50 L226 86 L128 122 Z" fill="#FFFFFF"/>
+  <path d="M128 86 L210 98 L210 132" stroke="#CFEDEA" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="210" cy="138" r="10" fill="#CFEDEA"/>
+</svg>
