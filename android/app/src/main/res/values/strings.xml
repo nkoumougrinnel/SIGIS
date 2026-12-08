@@ -1,3 +1,141 @@
 <resources>
     <string name="app_name">SIGIS</string>
+
+    <!-- Connexion -->
+    <string name="connexion_sous_titre">Espace étudiant · SUP\'PTIC</string>
+    <string name="connexion_titre">Connexion</string>
+    <string name="champ_identifiant">Matricule ou e-mail</string>
+    <string name="champ_mot_de_passe">Mot de passe</string>
+    <string name="bouton_se_connecter">Se connecter</string>
+    <string name="connexion_en_cours">Connexion…</string>
+    <string name="connexion_oubli">Mot de passe oublié ? Adressez-vous à la scolarité.</string>
+    <string name="serveur_libelle">Serveur : %1$s</string>
+    <string name="serveur_non_renseigne">Serveur : non renseigné</string>
+    <string name="serveur_simulation">Serveur : simulation (données d\'exemple)</string>
+    <string name="bouton_modifier">Modifier</string>
+    <string name="erreur_identifiant_vide">Saisissez votre matricule ou votre e-mail.</string>
+    <string name="erreur_mot_de_passe_vide">Saisissez votre mot de passe.</string>
+    <string name="erreur_serveur_manquant">Renseignez d\'abord l\'adresse du serveur, en bas de l\'écran.</string>
+    <string name="erreur_role_non_etudiant">Cette application est réservée aux étudiants. Utilisez le site web SIGIS pour votre espace.</string>
+    <string name="session_expiree">Votre session a expiré. Reconnectez-vous.</string>
+    <string name="appli_logo">Logo SIGIS</string>
+
+    <!-- Adresse du serveur -->
+    <string name="serveur_titre">Adresse du serveur</string>
+    <string name="serveur_aide">Adresse IP du PC serveur sur le réseau local, par exemple 192.168.1.20 ou 192.168.1.20:8000.</string>
+    <string name="serveur_champ">Adresse du serveur</string>
+    <string name="serveur_aide_simulation">Pour une démonstration sans serveur, saisissez « simulation ».</string>
+    <string name="erreur_serveur_vide">Saisissez l\'adresse du serveur.</string>
+    <string name="erreur_serveur_localhost">Sur le téléphone, « localhost » désigne le téléphone lui-même. Saisissez l\'adresse IP du PC serveur, par exemple 192.168.1.20.</string>
+    <string name="erreur_serveur_invalide">Adresse invalide. Saisissez une adresse IP ou un nom, par exemple 192.168.1.20.</string>
+    <string name="erreur_simulation_indisponible">La simulation n\'est disponible que dans la version de développement.</string>
+    <string name="serveur_changer_deconnecte">Changer de serveur vous déconnecte.</string>
+    <string name="bouton_enregistrer">Enregistrer</string>
+    <string name="bouton_annuler">Annuler</string>
+
+    <!-- Onglets -->
+    <string name="onglet_notes">Notes</string>
+    <string name="onglet_documents">Documents</string>
+    <string name="onglet_profil">Profil</string>
+
+    <!-- En-têtes -->
+    <string name="titre_mes_notes">Mes notes</string>
+    <string name="titre_mes_documents">Mes documents</string>
+    <string name="titre_profil">Profil</string>
+    <string name="matricule">Matricule %1$s</string>
+
+    <!-- États communs -->
+    <string name="chargement">Chargement…</string>
+    <string name="bouton_reessayer">Réessayer</string>
+    <string name="bouton_se_deconnecter">Se déconnecter</string>
+    <string name="erreur_reseau">Impossible de joindre le serveur %1$s. Vérifiez que le téléphone est sur le même réseau que le serveur, puis réessayez.</string>
+    <string name="erreur_interdit">Vous n\'avez pas accès à ces informations. Cet espace est réservé aux étudiants.</string>
+    <string name="erreur_inattendue">Une erreur inattendue s\'est produite. Réessayez plus tard.</string>
+    <string name="erreur_reponse_illisible">La réponse du serveur %1$s est illisible : ce n\'est peut-être pas le serveur SIGIS. Vérifiez l\'adresse du serveur.</string>
+    <string name="erreur_serveur_refus">Le serveur %1$s a refusé la requête (code %2$d). Vérifiez l\'adresse du serveur.</string>
+
+    <!-- Mes notes -->
+    <string name="semestre_n">Semestre %1$d</string>
+    <string name="moyenne">Moyenne</string>
+    <string name="credits_acquis">Crédits acquis</string>
+    <string name="credits_sur">%1$d / %2$d</string>
+    <string name="sans_valeur">—</string>
+    <string name="decision">Décision</string>
+    <string name="decision_admis">Admis</string>
+    <string name="decision_admis_dette">Admis avec dette</string>
+    <string name="decision_redouble">Redouble</string>
+    <string name="rattrapage_titre">Rattrapage · %1$s, %2$s</string>
+    <string name="rattrapage_titre_sans_dates">Rattrapage · %1$s</string>
+    <string name="rattrapage_ligne">· %1$s (%2$s)</string>
+    <string name="rattrapage_ligne_min">· %1$s (%2$s, min. %3$s)</string>
+    <string name="ue_titre">UE %1$s</string>
+    <string name="ue_details">%1$s · validée à %2$s</string>
+    <string name="ue_validee">Validée · %1$s</string>
+    <string name="ue_non_validee">Non validée · %1$s</string>
+    <string name="ec_rattrapage">· rattrapage</string>
+    <string name="voir_les_ec">Voir les %1$d EC ›</string>
+    <string name="voir_l_ec">Voir l\'EC ›</string>
+    <string name="masquer_les_ec">Masquer les EC</string>
+    <string name="notes_vide_titre">Aucune note publiée</string>
+    <string name="notes_vide">Aucune note n\'est encore publiée pour le semestre %1$d. Elles apparaîtront ici dès leur publication par la scolarité.</string>
+
+    <plurals name="credits">
+        <item quantity="one">%d crédit</item>
+        <item quantity="many">%d crédits</item>
+        <item quantity="other">%d crédits</item>
+    </plurals>
+    <plurals name="nombre_ec">
+        <item quantity="one">%d EC</item>
+        <item quantity="many">%d EC</item>
+        <item quantity="other">%d EC</item>
+    </plurals>
+
+    <!-- Mes documents -->
+    <string name="mon_inscription">Mon inscription</string>
+    <string name="mon_inscription_annee">Mon inscription %1$s</string>
+    <string name="groupe_tp">Groupe de TP %1$s</string>
+    <string name="inscription_aucune">Aucune inscription en cours pour cette année.</string>
+    <string name="documents_officiels">Documents officiels</string>
+    <string name="releve_titre">Relevé de notes · S%1$d</string>
+    <string name="releve_titre_seul">Relevé de notes</string>
+    <string name="releve_detail">PDF généré par le serveur</string>
+    <string name="releve_pas_publie_detail">Disponible après publication des notes</string>
+    <string name="attestation_titre">Attestation de scolarité</string>
+    <string name="attestation_annee">Année %1$s</string>
+    <string name="attestation_detail">Pour l\'année en cours</string>
+    <string name="attestation_attente_detail">Disponible après validation de votre inscription par la scolarité</string>
+    <string name="badge_disponible">Disponible</string>
+    <string name="badge_pas_publie">Pas encore publié</string>
+    <string name="badge_pas_disponible">Pas encore disponible</string>
+    <string name="bouton_telecharger_pdf">Télécharger le PDF</string>
+    <string name="telechargement_en_cours">Téléchargement…</string>
+    <string name="documents_note">Les PDF sont produits par l\'API : ce sont les mêmes que sur le site web.</string>
+    <string name="erreur_aucune_appli_pdf">Aucune application ne peut ouvrir les PDF sur ce téléphone. Installez un lecteur PDF, puis réessayez.</string>
+    <string name="erreur_ecriture_pdf">Le PDF n\'a pas pu être enregistré sur le téléphone. Libérez de l\'espace, puis réessayez.</string>
+
+    <!-- Profil -->
+    <string name="coordonnees">Coordonnées</string>
+    <string name="email">E-mail</string>
+    <string name="telephone">Téléphone</string>
+    <string name="nee_le">Né(e) le</string>
+    <string name="coordonnees_aide">Pour corriger ces informations, adressez-vous à la scolarité.</string>
+    <string name="apparence">Apparence</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="theme_systeme">Système</string>
+    <string name="changer_mot_de_passe">Changer le mot de passe</string>
+    <string name="mdp_provisoire_alerte">Votre mot de passe est provisoire. Changez-le avant de continuer à utiliser SIGIS.</string>
+    <string name="serveur">Serveur</string>
+    <string name="simulation">simulation</string>
+    <string name="deconnexion_confirmer">Vous devrez saisir à nouveau votre mot de passe pour revenir.</string>
+    <string name="initiales_description">Initiales de %1$s</string>
+
+    <!-- Changement du mot de passe -->
+    <string name="mdp_actuel">Mot de passe actuel</string>
+    <string name="mdp_nouveau">Nouveau mot de passe</string>
+    <string name="mdp_confirmation">Confirmer le nouveau mot de passe</string>
+    <string name="mdp_aide">8 caractères au moins.</string>
+    <string name="mdp_differents">Les deux mots de passe ne correspondent pas. Saisissez-les à nouveau.</string>
+    <string name="mdp_change">Votre mot de passe a été changé.</string>
+    <string name="bouton_changer">Changer le mot de passe</string>
 </resources>

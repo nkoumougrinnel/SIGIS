@@ -1,0 +1,12 @@
+{
+  "id": 10,
+  "email": "aicha.mbarga@exemple.cm",
+  "nom": "MBARGA ONANA",
+  "prenoms": "Aïcha Laure",
+  "nom_complet": "MBARGA ONANA Aïcha Laure",
+  "nom_court": "Aïcha MBARGA",
+  "telephone": "677451209",
+  "role": "ETUDIANT",
+  "role_libelle": "Étudiant",
+  "mdp_provisoire": false
+}

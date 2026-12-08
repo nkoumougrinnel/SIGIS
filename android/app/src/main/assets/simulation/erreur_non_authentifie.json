@@ -1,0 +1,5 @@
+{
+  "code": "not_authenticated",
+  "detail": "Informations d'authentification non fournies.",
+  "erreurs": {}
+}

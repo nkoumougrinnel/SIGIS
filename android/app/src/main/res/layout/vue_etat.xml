@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- États d'un écran : chargement, vide, erreur (avec « Réessayer » ou « Se déconnecter »). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/etat"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/space_8"
+    android:visibility="gone">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/etat_chargement"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true" />
+
+    <ImageView
+        android:id="@+id/etat_icone"
+        android:layout_width="@dimen/icone_etat"
+        android:layout_height="@dimen/icone_etat"
+        android:importantForAccessibility="no"
+        app:tint="@color/text_muted"
+        android:visibility="gone"
+        tools:src="@drawable/ic_hors_ligne" />
+
+    <TextView
+        android:id="@+id/etat_titre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.SIGIS.H3"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/etat_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_3"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.SIGIS.Body"
+        android:textColor="@color/text_muted" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/etat_reessayer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_6"
+        android:text="@string/bouton_reessayer"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/etat_deconnecter"
+        style="@style/Widget.SIGIS.Bouton.Secondaire"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_6"
+        android:text="@string/bouton_se_deconnecter"
+        android:visibility="gone" />
+</LinearLayout>

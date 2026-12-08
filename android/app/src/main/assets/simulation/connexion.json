@@ -1,0 +1,10 @@
+{
+  "access": "simulation.acces",
+  "refresh": "simulation.rafraichissement",
+  "utilisateur": {
+    "id": 10,
+    "role": "ETUDIANT",
+    "nom_court": "Aïcha MBARGA",
+    "mdp_provisoire": false
+  }
+}

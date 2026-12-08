@@ -1,0 +1,321 @@
+{
+  "semestre": 1,
+  "annee": "2026-2027",
+  "moyenne": null,
+  "credits": {
+    "acquis": 16,
+    "total": 30
+  },
+  "ues": [
+    {
+      "code": "IT11",
+      "credits": 5,
+      "valide_a": 10.0,
+      "complete": true,
+      "moyenne": 10.6,
+      "validee": true,
+      "credits_acquis": 5,
+      "ecs": [
+        {
+          "code": "IT111",
+          "intitule": "Analyse 1",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 13,
+              "valeur": 12.0,
+              "absent": false
+            },
+            "SN": {
+              "id": 15,
+              "valeur": 13.0,
+              "absent": false
+            },
+            "TP": {
+              "id": 14,
+              "valeur": 15.0,
+              "absent": false
+            }
+          },
+          "moyenne": 13.2,
+          "rattrapage": false
+        },
+        {
+          "code": "IT112",
+          "intitule": "Algèbre 1",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 27,
+              "valeur": 8.0,
+              "absent": false
+            },
+            "SN": {
+              "id": 28,
+              "valeur": 8.0,
+              "absent": false
+            }
+          },
+          "moyenne": 8.0,
+          "rattrapage": false
+        }
+      ]
+    },
+    {
+      "code": "IT12",
+      "credits": 7,
+      "valide_a": 10.0,
+      "complete": true,
+      "moyenne": 9.5,
+      "validee": false,
+      "credits_acquis": 0,
+      "ecs": [
+        {
+          "code": "IT121",
+          "intitule": "Optique",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 39,
+              "valeur": 12.5,
+              "absent": false
+            },
+            "SN": {
+              "id": 40,
+              "valeur": 12.5,
+              "absent": false
+            }
+          },
+          "moyenne": 12.5,
+          "rattrapage": false
+        },
+        {
+          "code": "IT122",
+          "intitule": "Électromagnétisme et électrostatique",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 51,
+              "valeur": 10.0,
+              "absent": false
+            },
+            "SN": {
+              "id": 52,
+              "valeur": 7.5,
+              "absent": false
+            }
+          },
+          "moyenne": 8.5,
+          "rattrapage": true
+        },
+        {
+          "code": "IT123",
+          "intitule": "Électrocinétique et circuits électriques",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 67,
+              "valeur": 7.5,
+              "absent": false
+            },
+            "SN": {
+              "id": 69,
+              "valeur": 7.5,
+              "absent": false
+            },
+            "TP": {
+              "id": 68,
+              "valeur": 7.5,
+              "absent": false
+            }
+          },
+          "moyenne": 7.5,
+          "rattrapage": true
+        }
+      ]
+    },
+    {
+      "code": "IT13",
+      "credits": 7,
+      "valide_a": 12.0,
+      "complete": true,
+      "moyenne": 12.75,
+      "validee": true,
+      "credits_acquis": 7,
+      "ecs": [
+        {
+          "code": "IT131",
+          "intitule": "Algorithmique et structures de données",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 81,
+              "valeur": 12.5,
+              "absent": false
+            },
+            "SN": {
+              "id": 82,
+              "valeur": 12.5,
+              "absent": false
+            }
+          },
+          "moyenne": 12.5,
+          "rattrapage": false
+        },
+        {
+          "code": "IT132",
+          "intitule": "Programmation (langage C)",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 97,
+              "valeur": 13.0,
+              "absent": false
+            },
+            "SN": {
+              "id": 99,
+              "valeur": 13.0,
+              "absent": false
+            },
+            "TP": {
+              "id": 98,
+              "valeur": 13.0,
+              "absent": false
+            }
+          },
+          "moyenne": 13.0,
+          "rattrapage": false
+        }
+      ]
+    },
+    {
+      "code": "IT14",
+      "credits": 7,
+      "valide_a": 12.0,
+      "complete": false,
+      "moyenne": null,
+      "validee": null,
+      "credits_acquis": 0,
+      "ecs": [
+        {
+          "code": "IT141",
+          "intitule": "Concepts fondamentaux des réseaux informatiques",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {},
+          "moyenne": null,
+          "rattrapage": false
+        },
+        {
+          "code": "IT142",
+          "intitule": "Architecture des ordinateurs et systèmes d'exploitation",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 132,
+              "valeur": 12.25,
+              "absent": false
+            },
+            "SN": {
+              "id": 134,
+              "valeur": 12.25,
+              "absent": false
+            },
+            "TP": {
+              "id": 133,
+              "valeur": 12.25,
+              "absent": false
+            }
+          },
+          "moyenne": 12.25,
+          "rattrapage": false
+        }
+      ]
+    },
+    {
+      "code": "IT15",
+      "credits": 4,
+      "valide_a": 10.0,
+      "complete": true,
+      "moyenne": 14.0,
+      "validee": true,
+      "credits_acquis": 4,
+      "ecs": [
+        {
+          "code": "IT151",
+          "intitule": "Anglais / Français général 1",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "CC": {
+              "id": 146,
+              "valeur": 14.0,
+              "absent": false
+            },
+            "SN": {
+              "id": 147,
+              "valeur": 14.0,
+              "absent": false
+            }
+          },
+          "moyenne": 14.0,
+          "rattrapage": false
+        },
+        {
+          "code": "IT152",
+          "intitule": "Sport",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "NOTE": {
+              "id": 154,
+              "valeur": 15.0,
+              "absent": false
+            }
+          },
+          "moyenne": 15.0,
+          "rattrapage": false
+        },
+        {
+          "code": "IT153",
+          "intitule": "Éducation civique",
+          "note_minimale": 10.0,
+          "en_dette": false,
+          "notes": {
+            "NOTE": {
+              "id": 160,
+              "valeur": 13.0,
+              "absent": false
+            }
+          },
+          "moyenne": 13.0,
+          "rattrapage": false
+        }
+      ]
+    }
+  ],
+  "rattrapage": {
+    "debut": "2027-01-12",
+    "fin": "2027-01-16",
+    "ecs": [
+      "IT122",
+      "IT123"
+    ]
+  },
+  "decision": null,
+  "niveau": 1,
+  "specialite": "TC",
+  "classe": "A",
+  "semestres": [
+    1,
+    2
+  ]
+}

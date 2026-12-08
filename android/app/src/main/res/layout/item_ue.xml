@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte d'une UE : code, crédits, « validée à », badge de décision, EC dépliables. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_3">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ue_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SIGIS.Label"
+                    android:textSize="@dimen/texte_body"
+                    tools:text="UE IT12" />
+
+                <TextView
+                    android:id="@+id/ue_details"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SIGIS.Caption"
+                    tools:text="7 crédits · validée à 10" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ue_badge"
+                style="@style/SIGIS.Badge"
+                android:layout_marginStart="@dimen/space_2"
+                tools:text="Non validée · 9,50" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ue_ecs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/ue_voir"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/control_height"
+            android:textAppearance="@style/TextAppearance.SIGIS.Label"
+            android:textColor="@color/action"
+            tools:text="Voir les 2 EC ›" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

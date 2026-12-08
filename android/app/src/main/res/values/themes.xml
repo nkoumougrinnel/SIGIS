@@ -1,8 +1,48 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Thème Material 3 habillé avec les tokens SIGIS. Les mêmes noms de couleur prennent
+         leur valeur sombre dans values-night/colors.xml : un seul thème pour les deux modes. -->
     <style name="Base.Theme.SIGIS" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/action</item>
+        <item name="colorOnPrimary">@color/on_action</item>
+        <item name="colorPrimaryContainer">@color/action_subtle</item>
+        <item name="colorOnPrimaryContainer">@color/action</item>
+        <item name="colorSecondary">@color/action</item>
+        <item name="colorOnSecondary">@color/on_action</item>
+        <item name="colorSecondaryContainer">@color/action_subtle</item>
+        <item name="colorOnSecondaryContainer">@color/action</item>
+        <item name="colorTertiary">@color/brand</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/surface</item>
+        <item name="colorErrorContainer">@color/danger_bg</item>
+        <item name="colorOnErrorContainer">@color/danger</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorSurfaceVariant">@color/neutral_bg</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface</item>
+        <item name="colorOutline">@color/border</item>
+        <item name="colorOutlineVariant">@color/border</item>
+        <item name="colorControlNormal">@color/text_muted</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/text_muted</item>
+        <item name="android:windowBackground">@color/bg</item>
+
+        <!-- Inter embarquée (docs/design-system/README.md, « Typographie ») -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <item name="materialButtonStyle">@style/Widget.SIGIS.Bouton</item>
+        <item name="materialCardViewStyle">@style/Widget.SIGIS.Carte</item>
+        <item name="textInputStyle">@style/Widget.SIGIS.Champ</item>
+        <item name="bottomNavigationStyle">@style/Widget.SIGIS.BarreOnglets</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SIGIS.Dialogue</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.SIGIS.Chargement</item>
     </style>
 
     <style name="Theme.SIGIS" parent="Base.Theme.SIGIS" />

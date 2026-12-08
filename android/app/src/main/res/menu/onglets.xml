@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barre d'onglets Android : Notes, Documents, Profil (CLAUDE.md, « Android »). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/onglet_notes"
+        android:icon="@drawable/ic_notes"
+        android:title="@string/onglet_notes" />
+    <item
+        android:id="@+id/onglet_documents"
+        android:icon="@drawable/ic_documents"
+        android:title="@string/onglet_documents" />
+    <item
+        android:id="@+id/onglet_profil"
+        android:icon="@drawable/ic_profil"
+        android:title="@string/onglet_profil" />
+</menu>

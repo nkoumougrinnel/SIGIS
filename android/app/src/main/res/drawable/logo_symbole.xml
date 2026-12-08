@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Repris de docs/design-system/logos (formes identiques). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="50dp"
+    android:viewportWidth="204"
+    android:viewportHeight="182">
+    <group android:translateX="-26" android:translateY="-46">
+        <path
+            android:pathData="M71,130H185A11,11 0,0 1,196,141V161A11,11 0,0 1,185,172H71A11,11 0,0 1,60,161V141A11,11 0,0 1,71,130Z"
+            android:fillColor="@color/logo_symbole" />
+        <path
+            android:pathData="M71,182H185A11,11 0,0 1,196,193V213A11,11 0,0 1,185,224H71A11,11 0,0 1,60,213V193A11,11 0,0 1,71,182Z"
+            android:fillColor="@color/logo_symbole" />
+        <path
+            android:pathData="M76,151a8,8 0,1 0,16,0a8,8 0,1 0,-16,0Z"
+            android:fillColor="@color/logo_symbole_trou" />
+        <path
+            android:pathData="M76,203a8,8 0,1 0,16,0a8,8 0,1 0,-16,0Z"
+            android:fillColor="@color/logo_symbole_trou" />
+        <path
+            android:pathData="M146,147H174A4,4 0,0 1,178,151V151A4,4 0,0 1,174,155H146A4,4 0,0 1,142,151V151A4,4 0,0 1,146,147Z"
+            android:fillColor="@color/logo_symbole"
+            android:fillAlpha="0.55" />
+        <path
+            android:pathData="M146,199H174A4,4 0,0 1,178,203V203A4,4 0,0 1,174,207H146A4,4 0,0 1,142,203V203A4,4 0,0 1,146,199Z"
+            android:fillColor="@color/logo_symbole"
+            android:fillAlpha="0.55" />
+        <path
+            android:pathData="M90,96L166,96L166,130L90,130Z"
+            android:fillColor="@color/logo_symbole"
+            android:fillAlpha="0.55" />
+        <path
+            android:pathData="M30,86L128,50L226,86L128,122Z"
+            android:fillColor="@color/logo_symbole" />
+        <path
+            android:pathData="M128,86L210,98L210,132"
+            android:strokeColor="@color/logo_symbole"
+            android:strokeWidth="7"
+            android:strokeAlpha="0.55"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M200,138a10,10 0,1 0,20,0a10,10 0,1 0,-20,0Z"
+            android:fillColor="@color/logo_symbole"
+            android:fillAlpha="0.55" />
+    </group>
+</vector>

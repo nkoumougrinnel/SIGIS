@@ -10,3 +10,7 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# SIGIS : modèles lus et écrits par Gson (champs @SerializedName), et interface Retrofit.
+-keep class com.supptic.sigis.modeles.** { *; }
+-keep,allowobfuscation interface com.supptic.sigis.api.ApiSigis
+-keepattributes Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, AnnotationDefault

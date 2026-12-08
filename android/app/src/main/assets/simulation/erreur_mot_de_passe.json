@@ -1,0 +1,7 @@
+{
+  "code": "invalid",
+  "detail": "Certaines données sont invalides.",
+  "erreurs": {
+    "actuel": ["Le mot de passe actuel est incorrect."]
+  }
+}
