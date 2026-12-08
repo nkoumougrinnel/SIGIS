@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 300" role="img" aria-label="SIGIS">
+  <g transform="translate(22,22)">
+  
+  <rect x="60" y="130" width="136" height="42" rx="11" fill="#1F8A8A"/>
+  <rect x="60" y="182" width="136" height="42" rx="11" fill="#1F8A8A"/>
+  <circle cx="84" cy="151" r="8" fill="#FFFFFF"/>
+  <circle cx="84" cy="203" r="8" fill="#FFFFFF"/>
+  <rect x="142" y="147" width="36" height="8" rx="4" fill="#8FD0CB" fill-opacity="1"/>
+  <rect x="142" y="199" width="36" height="8" rx="4" fill="#8FD0CB" fill-opacity="1"/>
+  <path d="M90 96 L166 96 L166 130 L90 130 Z" fill="#8FD0CB" fill-opacity="1"/>
+  <path d="M30 86 L128 50 L226 86 L128 122 Z" fill="#1F8A8A"/>
+  <path d="M128 86 L210 98 L210 132" stroke="#8FD0CB" stroke-opacity="1" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="210" cy="138" r="10" fill="#8FD0CB" fill-opacity="1"/>
+</g>
+  <text x="280" y="198" font-family="Lato, Inter, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="138" letter-spacing="2" fill="#1F8A8A">SIGIS</text>
+</svg>

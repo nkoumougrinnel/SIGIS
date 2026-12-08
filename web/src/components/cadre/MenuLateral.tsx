@@ -1,7 +1,8 @@
 import { NavLink } from "react-router";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { entreeMonCompte, entreesPrincipales, type EntreeMenu } from "./navigation";
+import { useSession } from "@/lib/session";
+import { entreeMonCompte, entreesDuRole, type EntreeMenu } from "./navigation";
 
 type Props = {
   /** Tablette : icônes seules, libellés en info-bulle (design system, « Responsive »). */
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export function MenuLateral({ compact = false, onNaviguer, className }: Props) {
+  const { utilisateur } = useSession();
   return (
     <nav aria-label="Menu principal" className={cn("flex h-full flex-col bg-nav-bg px-3 pb-6", className)}>
       <div className={cn("flex h-topbar shrink-0 items-center", compact ? "justify-center" : "px-3")}>
@@ -23,7 +25,7 @@ export function MenuLateral({ compact = false, onNaviguer, className }: Props) {
       </div>
 
       <ul className="mt-6 flex flex-col gap-2">
-        {entreesPrincipales.map((entree) => (
+        {entreesDuRole(utilisateur?.role).map((entree) => (
           <li key={entree.chemin}>
             <LienMenu entree={entree} compact={compact} onNaviguer={onNaviguer} />
           </li>

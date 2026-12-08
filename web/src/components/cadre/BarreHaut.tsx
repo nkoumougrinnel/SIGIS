@@ -1,23 +1,17 @@
 import { Menu, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
-
-/** Utilisateur connecté tel que le renvoie POST /auth/token/ (docs/api.md). Branché au lot 1. */
-export type UtilisateurConnecte = {
-  nom_court: string;
-  role: string;
-};
 
 type Props = {
   /** Contexte affiché à gauche : année et semestre, ou matricule pour l'étudiant. */
   contexte?: string;
-  utilisateur: UtilisateurConnecte | null;
-  onDeconnexion?: () => void;
   onOuvrirMenu: () => void;
 };
 
-export function BarreHaut({ contexte, utilisateur, onDeconnexion, onOuvrirMenu }: Props) {
+export function BarreHaut({ contexte, onOuvrirMenu }: Props) {
   const { theme, basculer } = useTheme();
+  const { utilisateur, deconnecter } = useSession();
   const libelleTheme = theme === "sombre" ? "Passer au thème clair" : "Passer au thème sombre";
 
   return (
@@ -36,7 +30,7 @@ export function BarreHaut({ contexte, utilisateur, onDeconnexion, onOuvrirMenu }
         {utilisateur && (
           <>
             <span className="hidden text-label text-ink sm:inline">{utilisateur.nom_court}</span>
-            <Button variant="link" size="inline" onClick={onDeconnexion}>
+            <Button variant="link" size="inline" onClick={deconnecter}>
               Se déconnecter
             </Button>
           </>

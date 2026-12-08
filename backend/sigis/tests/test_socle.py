@@ -1,20 +1,14 @@
 """Lot 0 · Socle : santé du serveur et format commun des erreurs."""
-import pytest
 from django.http import Http404
 from rest_framework import serializers
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import NotAuthenticated, ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework.test import APIClient, APIRequestFactory
+from rest_framework.test import APIRequestFactory
 
 from sigis.exceptions import Conflit
 
 CLES_ERREUR = {"code", "detail", "erreurs"}
-
-
-@pytest.fixture
-def client():
-    return APIClient()
 
 
 # --- GET /api/v1/sante/ ---------------------------------------------------

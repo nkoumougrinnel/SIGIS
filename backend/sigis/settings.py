@@ -109,6 +109,9 @@ else:
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# F01 : utilisateur propre à SIGIS (docs/uml/02-classes.md), identifié par son e-mail.
+AUTH_USER_MODEL = "comptes.Utilisateur"
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 8}},
 ]
@@ -167,6 +170,10 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "Système intégré de gestion des inscriptions et de la scolarité (SUP'PTIC, cycle ITT).",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {
+        "RoleEnum": "comptes.models.Role",
+        "RolePersonnelEnum": "comptes.models.CHOIX_ROLES_PERSONNEL",
+    },
 }
 
 LOGGING = {
