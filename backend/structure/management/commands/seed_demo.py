@@ -3,7 +3,8 @@
 Lot 2 : programme officiel ITT (data/programmes_itt.json), année 2026-2027 et ses
 périodes, sections de l'ITT1, comptes de démo du personnel et affectations des
 maquettes. Lot 3 : vague d'admission et son code, deux candidats, une étudiante.
-Les notes de démo arrivent avec le lot 4.
+Lot 4 : cinq camarades de la classe A et les notes du semestre 1 (maquettes Mes-notes,
+Mes-affectations, Enseignant-saisie).
 
 Les personnes sont fictives (noms des maquettes) ; le mot de passe de démo est
 affiché à la fin de la commande.
@@ -22,7 +23,8 @@ from django.utils import timezone
 
 from admission.models import Candidature, Piece, VagueAdmission
 from comptes.models import Role, Utilisateur
-from scolarite.models import Affectation, Etudiant, Inscription, Section
+from notes.models import Note
+from scolarite.models import Affectation, Etudiant, Inscription, LigneInscription, Section
 from structure.models import EC, UE, AnneeAcademique, Composante, Periode, Specialite, liste_parametre
 
 MOT_DE_PASSE_DEMO = "Demo-SIGIS-2026"
@@ -57,6 +59,35 @@ ETUDIANTE = {
     "classe": "A",
     "groupe_tp": "G2",
 }
+# Lot 4 : camarades de la classe A (maquette Enseignant-saisie). Écart appliqué à leurs notes.
+CAMARADES = [
+    # matricule, nom, prénoms, naissance, groupe de TP, écart, SN de IT141 en brouillon (None : à saisir, "ABS")
+    ("25K027", "NDZANA MBALLA", "Jean-Paul Cyrille", date(2006, 11, 3), "G1", Decimal("-1.5"), Decimal("11.00")),
+    ("25B031", "ESSOMBA NKOU", "Brice Arnaud", date(2007, 2, 17), "G1", Decimal("0.5"), Decimal("12.25")),
+    ("25F008", "FOUDA ATANGANA", "Clarisse Josiane", date(2007, 9, 30), "G2", Decimal("2"), "ABS"),
+    ("25M042", "TCHOUA KAMGA", "Yannick Steve", date(2006, 5, 8), "G2", Decimal("-3"), None),
+    ("25T019", "NGO BAYIHA", "Larissa Prisca", date(2007, 1, 22), "G2", Decimal("1"), Decimal("15.25")),
+]
+
+# Notes du semestre 1 d'Aïcha : elles donnent les résultats de la maquette Mes-notes
+# (IT11 10,60 validée par compensation, IT12 9,50 non validée, IT13 12,75, IT14 13,00,
+# IT15 14,00 ; semestre 11,86 ; 23 crédits sur 30).
+NOTES_S1 = {
+    "IT111": {"CC": "12", "TP": "15", "SN": "13"},  # 13,20
+    "IT112": {"CC": "8", "SN": "8"},  # 8,00
+    "IT121": {"CC": "12.5", "SN": "12.5"},  # 12,50
+    "IT122": {"CC": "10", "SN": "7.5"},  # 8,50
+    "IT123": {"CC": "7.5", "TP": "7.5", "SN": "7.5"},  # 7,50
+    "IT131": {"CC": "12.5", "SN": "12.5"},  # 12,50
+    "IT132": {"CC": "13", "TP": "13", "SN": "13"},  # 13,00
+    "IT141": {"CC": "12.25", "TP": "13", "SN": "14.5"},  # 13,75 ; en cours (maquettes Enseignant)
+    "IT142": {"CC": "12.25", "TP": "12.25", "SN": "12.25"},  # 12,25
+    "IT151": {"CC": "14", "SN": "14"},  # 14,00
+    "IT152": {"NOTE": "15"},
+    "IT153": {"NOTE": "13"},
+}
+# IT141 : CC et TP soumises, SN en brouillon (maquettes Mes-affectations et Enseignant-saisie).
+EC_EN_COURS = "IT141"
 # Fichier PDF minimal servant de pièce de démonstration.
 PDF_DEMO = b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 
@@ -117,6 +148,8 @@ class Command(BaseCommand):
             vague = self._vague(annee)
             self._candidats(vague)
             self._etudiante(annee, sections)
+            self._camarades(annee, sections)
+            self._notes(annee)
         self.stdout.write(self.style.SUCCESS(f"Programme chargé depuis {chemin} : {nb_ue} UE, {nb_ec} EC."))
         self.stdout.write(f"Année {annee.libelle} ({annee.get_statut_display()}), {len(sections)} sections ITT1, {nb_aff} affectations.")
         self.stdout.write("Comptes de démo (personnes fictives), mot de passe commun : " + MOT_DE_PASSE_DEMO)
@@ -124,6 +157,7 @@ class Command(BaseCommand):
             self.stdout.write(f"  {role.label:<15} {email}")
         self.stdout.write(f"  {'Candidat':<15} " + ", ".join(c[0] for c in CANDIDATS))
         self.stdout.write(f"  {'Étudiant':<15} {ETUDIANTE['email']} ou matricule {ETUDIANTE['matricule']}")
+        self.stdout.write(f"  {'Étudiants':<15} matricules " + ", ".join(c[0] for c in CAMARADES) + " (classe A)")
         self.stdout.write("Un compte déjà présent garde son mot de passe actuel.")
         etat = "ouverte" if vague.ouverte else "fermée"
         self.stdout.write(f"Code d'accès de la vague d'admission ({etat}) : {vague.code_acces}")
@@ -253,15 +287,57 @@ class Command(BaseCommand):
     def _etudiante(self, annee, sections):
         """Étudiante de ITT1 · A · G2, inscription validée (données des maquettes Android)."""
         d = ETUDIANTE
-        compte = self._compte(d["email"], d["nom"], d["prenoms"], Role.ETUDIANT, telephone=d["telephone"])
+        self._inscrire(annee, sections, d["email"], d["nom"], d["prenoms"], d["matricule"], d["date_naissance"],
+                       d["classe"], d["groupe_tp"], telephone=d["telephone"])
+
+    def _camarades(self, annee, sections):
+        for matricule, nom, prenoms, naissance, groupe, _ecart, _sn in CAMARADES:
+            email = f"{prenoms.split()[0].lower().replace('-', '')}.{nom.split()[0].lower()}@exemple.cm"
+            self._inscrire(annee, sections, email, nom, prenoms, matricule, naissance, "A", groupe)
+
+    def _inscrire(self, annee, sections, email, nom, prenoms, matricule, naissance, classe, groupe, **champs):
+        compte = self._compte(email, nom, prenoms, Role.ETUDIANT, **champs)
         etudiant, _ = Etudiant.objects.get_or_create(
-            matricule=d["matricule"], defaults={"utilisateur": compte, "date_naissance": d["date_naissance"]}
+            matricule=matricule, defaults={"utilisateur": compte, "date_naissance": naissance}
         )
         if etudiant.inscriptions.filter(annee=annee).exists():
             return
         inscription = Inscription.proposer(etudiant, annee, niveau=1, specialite=Specialite.objects.get(code="TC"))
         # Données de démo : l'inscription est déjà confirmée et validée (maquette « Inscrite »).
-        inscription.classe = sections[d["classe"]]
-        inscription.groupe_tp = sections[d["groupe_tp"]]
+        inscription.classe = sections[classe]
+        inscription.groupe_tp = sections[groupe]
         inscription.statut = Inscription.Statut.VALIDEE
         inscription.save()
+
+    def _notes(self, annee):
+        """Notes du S1 de la classe A : publiées, sauf IT141 en cours de saisie. Une note existante n'est pas touchée."""
+        ecarts = {ETUDIANTE["matricule"]: (Decimal("0"), Decimal(NOTES_S1[EC_EN_COURS]["SN"]))}
+        ecarts.update({c[0]: (c[5], c[6]) for c in CAMARADES})
+        maintenant = timezone.now()
+        lignes = LigneInscription.objects.filter(
+            inscription__annee=annee, inscription__etudiant__matricule__in=ecarts, ec__code__in=NOTES_S1
+        ).select_related("ec", "inscription__etudiant", "inscription__classe", "inscription__groupe_tp")
+        for ligne in lignes:
+            ecart, sn_en_cours = ecarts[ligne.inscription.etudiant.matricule]
+            for type_, valeur in NOTES_S1[ligne.ec.code].items():
+                if Note.objects.filter(ligne=ligne, type=type_).exists():
+                    continue
+                note = Note(ligne=ligne, type=type_)
+                section = ligne.inscription.groupe_tp if type_ == "TP" else ligne.inscription.classe
+                affectation = Affectation.objects.filter(ec=ligne.ec, section=section).first()
+                note.saisie_par = affectation.enseignant if affectation else None
+                if ligne.ec.code == EC_EN_COURS and type_ == "SN":
+                    note.statut = Note.Statut.BROUILLON
+                    if sn_en_cours is None:
+                        continue  # « À saisir »
+                    note.absent = sn_en_cours == "ABS"
+                    note.valeur = None if note.absent else sn_en_cours
+                else:
+                    note.valeur = min(Decimal("20"), max(Decimal("0"), Decimal(valeur) + ecart))
+                    note.soumise_le = maintenant
+                    if ligne.ec.code == EC_EN_COURS:
+                        note.statut = Note.Statut.SOUMISE
+                    else:
+                        note.statut = Note.Statut.PUBLIEE
+                        note.publiee_le = maintenant
+                note.save()

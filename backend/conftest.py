@@ -90,3 +90,67 @@ def programme_s1(db):
         "IT112": _ec(it11, "IT112", "Algèbre 1", {"CC": 40, "SN": 60}),
         "IT152": _ec(it15, "IT152", "Sport", {"NOTE": 100}),
     }
+
+
+# --- Notes (lot 4) : une classe d'ITT1 complète -----------------------------
+
+
+@pytest.fixture
+def creer_etudiant(creer_utilisateur):
+    """Étudiant inscrit pour l'année donnée, placé dans une classe et un groupe de TP."""
+    from datetime import date
+
+    from scolarite.models import Etudiant, Inscription
+    from structure.models import Specialite
+
+    def _creer(annee, matricule, classe=None, groupe_tp=None, statut="VALIDEE", **champs):
+        utilisateur = creer_utilisateur("ETUDIANT", **champs)
+        etudiant = Etudiant.objects.create(utilisateur=utilisateur, matricule=matricule, date_naissance=date(2007, 1, 1))
+        inscription = Inscription.proposer(etudiant, annee, niveau=1, specialite=Specialite.objects.get(code="TC"))
+        inscription.classe, inscription.groupe_tp, inscription.statut = classe, groupe_tp, statut
+        inscription.save()
+        return etudiant
+
+    return _creer
+
+
+@pytest.fixture
+def classe_itt1(annee_active, programme_s1, creer_utilisateur, creer_etudiant):
+    """ITT1 · A avec G1 et G2, période de saisie du S1 ouverte, titulaire et encadrants de TP affectés."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from scolarite.models import Affectation, Section
+    from structure.models import Periode, Specialite
+
+    tc = Specialite.objects.get(code="TC")
+    section = lambda nom, type_: Section.objects.create(annee=annee_active, niveau=1, specialite=tc, type=type_, nom=nom)  # noqa: E731
+    a, g1, g2 = section("A", "CLASSE"), section("G1", "GROUPE_TP"), section("G2", "GROUPE_TP")
+    maintenant = timezone.now()
+    saisie = Periode.objects.create(
+        annee=annee_active, type="SAISIE", semestre=1, debut=maintenant - timedelta(days=5), fin=maintenant + timedelta(days=10), ouverte=True
+    )
+    titulaire = creer_utilisateur("ENSEIGNANT", nom="NDONGO", prenoms="Paul")
+    encadrant_g1 = creer_utilisateur("ENSEIGNANT", nom="EBODE", prenoms="Carine")
+    encadrant_g2 = creer_utilisateur("ENSEIGNANT", nom="ATEBA", prenoms="Joseph")
+    affecter = lambda ens, ec, sec, inter: Affectation.objects.create(enseignant=ens, ec=programme_s1[ec], section=sec, intervention=inter)  # noqa: E731
+    return {
+        "annee": annee_active,
+        "A": a,
+        "G1": g1,
+        "G2": g2,
+        "saisie": saisie,
+        "titulaire": titulaire,
+        "encadrant_g1": encadrant_g1,
+        "encadrant_g2": encadrant_g2,
+        "aff_analyse_A": affecter(titulaire, "IT111", a, "CLASSE"),
+        "aff_algebre_A": affecter(titulaire, "IT112", a, "CLASSE"),
+        "aff_sport_A": affecter(titulaire, "IT152", a, "CLASSE"),
+        "aff_analyse_G1": affecter(encadrant_g1, "IT111", g1, "TP"),
+        "aff_analyse_G2": affecter(encadrant_g2, "IT111", g2, "TP"),
+        "e1": creer_etudiant(annee_active, "25T014", a, g1, nom="MBARGA ONANA", prenoms="Aïcha Laure"),
+        "e2": creer_etudiant(annee_active, "25K027", a, g1, nom="NDZANA MBALLA", prenoms="Jean-Paul"),
+        "e3": creer_etudiant(annee_active, "25F008", a, g2, nom="FOUDA ATANGANA", prenoms="Clarisse"),
+        **programme_s1,
+    }

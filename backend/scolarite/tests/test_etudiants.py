@@ -158,6 +158,7 @@ def test_dossier_etudiant(client_de, scolarite, etudiant):
     assert donnees["inscriptions"][0]["statut"] == "PROPOSEE"
     assert donnees["historique"][0]["action"] == "création"
     assert donnees["pieces"] == []
+    assert [r["semestre"] for r in donnees["resultats"]] == [1, 2]
 
 
 def test_connexion_par_matricule_inconnu_401(client, etudiant):

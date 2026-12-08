@@ -147,13 +147,14 @@ class EtudiantListeSerializer(serializers.ModelSerializer):
 class EtudiantDetailSerializer(EtudiantListeSerializer):
     """GET /etudiants/{id}/ : identité, pièces, inscriptions, notes, décisions, historique (F24).
 
-    Les notes s'ajoutent au lot 4 avec le calcul des résultats.
+    ``resultats`` : notes publiées et résultats calculés de l'inscription courante, par semestre.
     """
 
     telephone = serializers.CharField(source="utilisateur.telephone")
     actif = serializers.BooleanField(source="utilisateur.actif")
     pieces = serializers.SerializerMethodField()
     inscriptions = InscriptionResumeSerializer(many=True)
+    resultats = serializers.SerializerMethodField()
     historique = serializers.SerializerMethodField()
 
     class Meta(EtudiantListeSerializer.Meta):
@@ -164,6 +165,7 @@ class EtudiantDetailSerializer(EtudiantListeSerializer):
             "actif",
             "pieces",
             "inscriptions",
+            "resultats",
             "historique",
         ]
 
@@ -172,6 +174,15 @@ class EtudiantDetailSerializer(EtudiantListeSerializer):
         if candidature is None:
             return []
         return [{"id": p.id, "type": p.type, "avis": p.avis, "motif": p.motif} for p in candidature.pieces.all()]
+
+    def get_resultats(self, etudiant) -> list[dict]:
+        from resultats.services import resultats_semestre
+
+        inscription = inscription_courante(etudiant)
+        if inscription is None:
+            return []
+        semestres = (2 * inscription.niveau - 1, 2 * inscription.niveau)
+        return [resultats_semestre(inscription, semestre) for semestre in semestres]
 
     def get_historique(self, etudiant) -> list[dict]:
         """RG-INS-04 : chaque création ou modification d'inscription, la plus récente d'abord."""
@@ -187,3 +198,116 @@ class EtudiantDetailSerializer(EtudiantListeSerializer):
             }
             for v in versions
         ]
+
+
+# --- Inscriptions (F04, F09) -------------------------------------------------
+
+
+def ues_de_l_inscription(inscription):
+    """Lignes regroupées par UE : ues[] avec ecs[] et en_dette (docs/api.md, GET /inscriptions/moi/courante/)."""
+    ues = {}
+    for ligne in inscription.lignes.select_related("ec__ue__specialite").order_by("ec__ue__semestre", "ec__ue__code", "ec__code"):
+        ue = ligne.ec.ue
+        entree = ues.setdefault(
+            ue.id,
+            {
+                "code": ue.code,
+                "semestre": ue.semestre,
+                "specialite": ue.specialite.code,
+                "categorie": ue.categorie,
+                "credits": ue.credits,
+                "valide_a": float(ue.valide_a),
+                "en_dette": False,
+                "ecs": [],
+            },
+        )
+        entree["ecs"].append(
+            {"ligne": ligne.id, "id": ligne.ec.id, "code": ligne.ec.code, "intitule": ligne.ec.intitule, "en_dette": ligne.en_dette}
+        )
+        entree["en_dette"] = entree["en_dette"] or ligne.en_dette
+    return list(ues.values())
+
+
+class InscriptionSerializer(serializers.ModelSerializer):
+    """Inscription : id, statut, annee (libellé), niveau, specialite (code), classe et groupe_tp (nom ou null)."""
+
+    annee = serializers.CharField(source="annee.libelle")
+    annee_id = serializers.IntegerField()
+    specialite = serializers.CharField(source="specialite.code")
+    classe = serializers.CharField(source="classe.nom", default=None)
+    classe_id = serializers.IntegerField(allow_null=True)
+    groupe_tp = serializers.CharField(source="groupe_tp.nom", default=None)
+    groupe_tp_id = serializers.IntegerField(allow_null=True)
+    statut_libelle = serializers.CharField(source="get_statut_display")
+
+    class Meta:
+        model = Inscription
+        fields = [
+            "id",
+            "statut",
+            "statut_libelle",
+            "annee",
+            "annee_id",
+            "niveau",
+            "specialite",
+            "classe",
+            "classe_id",
+            "groupe_tp",
+            "groupe_tp_id",
+            "decision",
+        ]
+        read_only_fields = fields
+
+
+class InscriptionDetailSerializer(InscriptionSerializer):
+    """Avec ses lignes par UE et par EC (RG-INS-02)."""
+
+    ues = serializers.SerializerMethodField()
+
+    class Meta(InscriptionSerializer.Meta):
+        fields = [*InscriptionSerializer.Meta.fields, "ues"]
+        read_only_fields = fields
+
+    def get_ues(self, inscription) -> list[dict]:
+        return ues_de_l_inscription(inscription)
+
+
+class InscriptionListeSerializer(InscriptionSerializer):
+    """GET /inscriptions/ (Scolarité)."""
+
+    matricule = serializers.CharField(source="etudiant.matricule")
+    nom_complet = serializers.CharField(source="etudiant.utilisateur.nom_complet")
+
+    class Meta(InscriptionSerializer.Meta):
+        fields = ["id", "matricule", "nom_complet", *InscriptionSerializer.Meta.fields[1:]]
+        read_only_fields = fields
+
+
+class PlacementSerializer(serializers.Serializer):
+    """PATCH /inscriptions/{id}/ : specialite (code), classe et groupe_tp (id de section)."""
+
+    specialite = serializers.SlugRelatedField(slug_field="code", queryset=Specialite.objects.all(), required=False)
+    classe = serializers.PrimaryKeyRelatedField(queryset=Section.objects.all(), required=False, allow_null=True)
+    groupe_tp = serializers.PrimaryKeyRelatedField(queryset=Section.objects.all(), required=False, allow_null=True)
+
+    def validate(self, attrs):
+        inscription = self.context["inscription"]
+        erreurs = {}
+        for champ, type_attendu in (("classe", Section.Type.CLASSE), ("groupe_tp", Section.Type.GROUPE_TP)):
+            section = attrs.get(champ)
+            if section is None:
+                continue
+            if section.type != type_attendu:
+                erreurs[champ] = ["Choisissez une classe." if champ == "classe" else "Choisissez un groupe de TP."]
+            elif section.annee_id != inscription.annee_id or section.niveau != inscription.niveau:
+                erreurs[champ] = ["La section doit être de la même année et du même niveau que l'inscription."]
+        specialite = attrs.get("specialite")
+        if specialite is not None:
+            # Référentiel, partie 4 : tronc commun aux semestres 1 à 3 (ITT1 entier), spécialité ensuite.
+            if inscription.niveau == 1 and specialite.code != Specialite.Code.TC:
+                erreurs["specialite"] = ["Le niveau 1 est en tronc commun (TC)."]
+            elif inscription.niveau == 3 and specialite.code == Specialite.Code.TC:
+                erreurs["specialite"] = ["Le niveau 3 n'a pas de tronc commun : IR, RC ou RT."]
+        if erreurs:
+            raise serializers.ValidationError(erreurs)
+        return attrs

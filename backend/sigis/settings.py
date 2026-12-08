@@ -182,6 +182,9 @@ SPECTACULAR_SETTINGS = {
         "StatutAnneeEnum": "structure.models.AnneeAcademique.Statut",
         "StatutCandidatureEnum": "admission.models.Candidature.Statut",
         "AvisPieceEnum": "admission.models.Piece.Avis",
+        "StatutInscriptionEnum": "scolarite.models.Inscription.Statut",
+        "StatutNoteEnum": "notes.models.Note.Statut",
+        "TypeNoteEnum": "notes.models.Note.Type",
     },
 }
 
