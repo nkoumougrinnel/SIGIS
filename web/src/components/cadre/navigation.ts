@@ -1,8 +1,13 @@
 import {
+  BookOpen,
   CalendarDays,
+  FileCheck2,
+  KeyRound,
   LayoutDashboard,
   Link2,
+  Lock,
   Network,
+  SquareCheckBig,
   UserRound,
   UsersRound,
   type LucideIcon,
@@ -28,6 +33,14 @@ const entrees: EntreeMenu[] = [
   { libelle: "Structure pédagogique", chemin: "/structure", icone: Network, roles: ["ADMIN"] },
   { libelle: "Affectations", chemin: "/affectations", icone: Link2, roles: ["ADMIN"] },
   { libelle: "Comptes du personnel", chemin: "/comptes", icone: UsersRound, roles: ["ADMIN"] },
+  // Scolarité (maquette Examen-dossiers)
+  { libelle: "Dossiers d'admission", chemin: "/dossiers", icone: FileCheck2, roles: ["SCOLARITE"] },
+  { libelle: "Étudiants", chemin: "/etudiants", icone: UsersRound, roles: ["SCOLARITE"] },
+  { libelle: "Inscriptions", chemin: "/inscriptions", icone: SquareCheckBig, roles: ["SCOLARITE"] },
+  { libelle: "Notes", chemin: "/notes", icone: BookOpen, roles: ["SCOLARITE"] },
+  { libelle: "Périodes", chemin: "/periodes", icone: CalendarDays, roles: ["SCOLARITE"] },
+  { libelle: "Code d'accès", chemin: "/code-acces", icone: KeyRound, roles: ["SCOLARITE"] },
+  { libelle: "Clôture", chemin: "/cloture", icone: Lock, roles: ["SCOLARITE"] },
 ];
 
 export function entreesDuRole(role: Role | undefined): EntreeMenu[] {

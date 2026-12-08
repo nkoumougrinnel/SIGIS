@@ -8,6 +8,15 @@ import { ComptesPersonnel } from "@/pages/ComptesPersonnel";
 import { Connexion } from "@/pages/Connexion";
 import { MonCompte } from "@/pages/MonCompte";
 import { PageIntrouvable } from "@/pages/PageIntrouvable";
+import { Cloture } from "@/pages/scolarite/Cloture";
+import { CodeAcces } from "@/pages/scolarite/CodeAcces";
+import { DossierEtudiant } from "@/pages/scolarite/DossierEtudiant";
+import { Dossiers } from "@/pages/scolarite/Dossiers";
+import { Etudiants } from "@/pages/scolarite/Etudiants";
+import { ImportEtudiants } from "@/pages/scolarite/ImportEtudiants";
+import { Inscriptions } from "@/pages/scolarite/Inscriptions";
+import { Periodes } from "@/pages/scolarite/Periodes";
+import { PublicationNotes } from "@/pages/scolarite/PublicationNotes";
 import { TableauDeBord } from "@/pages/TableauDeBord";
 
 export function App() {
@@ -32,6 +41,18 @@ export function App() {
             <Route path="structure" element={<Structure />} />
             <Route path="affectations" element={<Affectations />} />
             <Route path="comptes" element={<ComptesPersonnel />} />
+          </Route>
+
+          <Route element={<RouteRole roles={["SCOLARITE"]} />}>
+            <Route path="dossiers" element={<Dossiers />} />
+            <Route path="etudiants" element={<Etudiants />} />
+            <Route path="etudiants/import" element={<ImportEtudiants />} />
+            <Route path="etudiants/:id" element={<DossierEtudiant />} />
+            <Route path="inscriptions" element={<Inscriptions />} />
+            <Route path="notes" element={<PublicationNotes />} />
+            <Route path="periodes" element={<Periodes />} />
+            <Route path="code-acces" element={<CodeAcces />} />
+            <Route path="cloture" element={<Cloture />} />
           </Route>
 
           <Route path="*" element={<PageIntrouvable />} />
