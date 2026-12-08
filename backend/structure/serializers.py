@@ -201,6 +201,9 @@ class ParametresSerializer(serializers.Serializer):
                 _borner(cle, valeur, 1)
             elif not valeur:
                 raise serializers.ValidationError({cle: ["Ce paramètre ne peut pas être vide."]})
+            elif cle == "matricule_lettre" and not (len(valeur) == 1 and "A" <= valeur <= "Z"):
+                # Référentiel, partie 6 : une lettre majuscule.
+                raise serializers.ValidationError({cle: ["Une seule lettre majuscule est attendue."]})
             valeurs[cle] = str(valeur)
         return valeurs
 

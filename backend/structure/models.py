@@ -242,4 +242,11 @@ PARAMETRES = {
     "credits_passage": {"type": _entier, "libelle": "Crédits minimum pour passer avec dette (RG-VAL-07)"},
     "pieces_formats": {"type": _texte, "libelle": "Formats acceptés pour les pièces du dossier"},
     "pieces_taille_max_mo": {"type": _entier, "libelle": "Taille maximale d'une pièce, en Mo"},
+    "pieces_obligatoires": {"type": _texte, "libelle": "Types de pièces obligatoires du dossier, séparés par des virgules"},
+    "matricule_lettre": {"type": _texte, "libelle": "Lettre du matricule (ex. T dans 26T015)"},
 }
+
+
+def liste_parametre(cle):
+    """Valeur d'un paramètre texte découpée aux virgules, en majuscules."""
+    return [element.strip().upper() for element in Parametre.valeur_de(cle).split(",") if element.strip()]

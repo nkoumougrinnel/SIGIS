@@ -179,6 +179,9 @@ SPECTACULAR_SETTINGS = {
         "TypeComposanteEnum": "structure.models.Composante.Type",
         "TypeSectionEnum": "scolarite.models.Section.Type",
         "CodeSpecialiteEnum": "structure.models.Specialite.Code",
+        "StatutAnneeEnum": "structure.models.AnneeAcademique.Statut",
+        "StatutCandidatureEnum": "admission.models.Candidature.Statut",
+        "AvisPieceEnum": "admission.models.Piece.Avis",
     },
 }
 

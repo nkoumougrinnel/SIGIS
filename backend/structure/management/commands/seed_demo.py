@@ -2,7 +2,8 @@
 
 Lot 2 : programme officiel ITT (data/programmes_itt.json), année 2026-2027 et ses
 périodes, sections de l'ITT1, comptes de démo du personnel et affectations des
-maquettes. Étudiants et notes de démo arrivent avec les lots 3 et 4.
+maquettes. Lot 3 : vague d'admission et son code, deux candidats, une étudiante.
+Les notes de démo arrivent avec le lot 4.
 
 Les personnes sont fictives (noms des maquettes) ; le mot de passe de démo est
 affiché à la fin de la commande.
@@ -14,13 +15,15 @@ from decimal import Decimal
 from pathlib import Path
 
 from django.conf import settings
+from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
+from admission.models import Candidature, Piece, VagueAdmission
 from comptes.models import Role, Utilisateur
-from scolarite.models import Affectation, Section
-from structure.models import EC, UE, AnneeAcademique, Composante, Periode, Specialite
+from scolarite.models import Affectation, Etudiant, Inscription, Section
+from structure.models import EC, UE, AnneeAcademique, Composante, Periode, Specialite, liste_parametre
 
 MOT_DE_PASSE_DEMO = "Demo-SIGIS-2026"
 
@@ -36,6 +39,26 @@ COMPTES = [
     ("sylvie.ondoa@supptic.cm", "ONDOA", "Sylvie", Role.ENSEIGNANT),
     ("alain.fouda@supptic.cm", "FOUDA", "Alain", Role.ENSEIGNANT),
 ]
+
+# Lot 3 : admission (code de l'exemple de docs/api.md), candidats et étudiante fictifs des maquettes.
+CODE_ACCES_DEMO = "ADM-7K4Q-29"
+CANDIDATS = [
+    # email, nom, prénoms, naissance, statut du dossier (les dossiers soumis ont leurs 4 pièces)
+    ("christelle.abena@exemple.cm", "ABENA MEKONGO", "Christelle Danielle", date(2007, 3, 12), Candidature.Statut.BROUILLON),
+    ("kevin.owona@exemple.cm", "OWONA NDI", "Kevin Junior", date(2007, 8, 21), Candidature.Statut.SOUMIS),
+]
+ETUDIANTE = {
+    "email": "aicha.mbarga@exemple.cm",
+    "nom": "MBARGA ONANA",
+    "prenoms": "Aïcha Laure",
+    "telephone": "677451209",
+    "matricule": "25T014",
+    "date_naissance": date(2007, 6, 4),
+    "classe": "A",
+    "groupe_tp": "G2",
+}
+# Fichier PDF minimal servant de pièce de démonstration.
+PDF_DEMO = b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 
 ANNEE = ("2026-2027", date(2026, 9, 14), date(2027, 7, 16))
 
@@ -91,12 +114,19 @@ class Command(BaseCommand):
             sections = self._sections(annee)
             comptes = self._comptes()
             nb_aff = self._affectations(sections, comptes)
+            vague = self._vague(annee)
+            self._candidats(vague)
+            self._etudiante(annee, sections)
         self.stdout.write(self.style.SUCCESS(f"Programme chargé depuis {chemin} : {nb_ue} UE, {nb_ec} EC."))
         self.stdout.write(f"Année {annee.libelle} ({annee.get_statut_display()}), {len(sections)} sections ITT1, {nb_aff} affectations.")
         self.stdout.write("Comptes de démo (personnes fictives), mot de passe commun : " + MOT_DE_PASSE_DEMO)
         for email, _nom, _prenoms, role in COMPTES:
             self.stdout.write(f"  {role.label:<15} {email}")
+        self.stdout.write(f"  {'Candidat':<15} " + ", ".join(c[0] for c in CANDIDATS))
+        self.stdout.write(f"  {'Étudiant':<15} {ETUDIANTE['email']} ou matricule {ETUDIANTE['matricule']}")
         self.stdout.write("Un compte déjà présent garde son mot de passe actuel.")
+        etat = "ouverte" if vague.ouverte else "fermée"
+        self.stdout.write(f"Code d'accès de la vague d'admission ({etat}) : {vague.code_acces}")
 
     def _trouver_programme(self, option):
         candidats = [Path(option)] if option else list(chemins_programme())
@@ -175,12 +205,7 @@ class Command(BaseCommand):
     def _comptes(self):
         comptes = {}
         for email, nom, prenoms, role in COMPTES:
-            compte = Utilisateur.objects.filter(email__iexact=email).first()
-            if compte is None:
-                compte = Utilisateur.objects.create_user(
-                    email=email, password=MOT_DE_PASSE_DEMO, nom=nom, prenoms=prenoms, role=role, mdp_provisoire=False
-                )
-            comptes[email] = compte
+            comptes[email] = self._compte(email, nom, prenoms, role)
         return comptes
 
     def _affectations(self, sections, comptes):
@@ -191,3 +216,52 @@ class Command(BaseCommand):
                 ec=ec, section=section, defaults={"enseignant": comptes[email], "intervention": intervention}
             )
         return len(AFFECTATIONS)
+
+    def _vague(self, annee):
+        """Vague ouverte en décembre 2026 ; un code régénéré depuis est conservé."""
+        vague = VagueAdmission.objects.filter(annee=annee).order_by("-id").first()
+        if vague is None:
+            vague = VagueAdmission.objects.create(
+                annee=annee,
+                code_acces=CODE_ACCES_DEMO,
+                debut=_instant(2026, 12, 1),
+                fin=_instant(2026, 12, 31, 23, 59),
+            )
+        return vague
+
+    def _compte(self, email, nom, prenoms, role, **champs):
+        compte = Utilisateur.objects.filter(email__iexact=email).first()
+        if compte is None:
+            compte = Utilisateur.objects.create_user(
+                email=email, password=MOT_DE_PASSE_DEMO, nom=nom, prenoms=prenoms, role=role, mdp_provisoire=False, **champs
+            )
+        return compte
+
+    def _candidats(self, vague):
+        for email, nom, prenoms, naissance, statut in CANDIDATS:
+            compte = self._compte(email, nom, prenoms, Role.CANDIDAT)
+            if compte.candidatures.exists():
+                continue
+            candidature = Candidature.objects.create(utilisateur=compte, vague=vague, date_naissance=naissance)
+            if statut == Candidature.Statut.SOUMIS:
+                for type_ in liste_parametre("pieces_obligatoires"):
+                    piece = Piece(candidature=candidature, type=type_, nom_original=f"{type_.lower()}.pdf")
+                    piece.fichier.save(piece.nom_original, ContentFile(PDF_DEMO), save=True)
+                # Transition réelle du modèle (RG-ADM-01).
+                candidature.soumettre()
+
+    def _etudiante(self, annee, sections):
+        """Étudiante de ITT1 · A · G2, inscription validée (données des maquettes Android)."""
+        d = ETUDIANTE
+        compte = self._compte(d["email"], d["nom"], d["prenoms"], Role.ETUDIANT, telephone=d["telephone"])
+        etudiant, _ = Etudiant.objects.get_or_create(
+            matricule=d["matricule"], defaults={"utilisateur": compte, "date_naissance": d["date_naissance"]}
+        )
+        if etudiant.inscriptions.filter(annee=annee).exists():
+            return
+        inscription = Inscription.proposer(etudiant, annee, niveau=1, specialite=Specialite.objects.get(code="TC"))
+        # Données de démo : l'inscription est déjà confirmée et validée (maquette « Inscrite »).
+        inscription.classe = sections[d["classe"]]
+        inscription.groupe_tp = sections[d["groupe_tp"]]
+        inscription.statut = Inscription.Statut.VALIDEE
+        inscription.save()
