@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Outlet } from "react-router";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { BarreHaut, type UtilisateurConnecte } from "./BarreHaut";
+import { BarreHaut } from "./BarreHaut";
 import { MenuLateral } from "./MenuLateral";
 
 type Props = {
+  /** Contexte de la barre du haut : année et semestre (lot 2), ou matricule pour l'étudiant (lot 3). */
   contexte?: string;
-  utilisateur: UtilisateurConnecte | null;
-  onDeconnexion?: () => void;
 };
 
 /**
@@ -15,7 +14,7 @@ type Props = {
  * Bureau ≥ 1024 px : menu ouvert ; tablette 640 à 1023 px : icônes seules ;
  * mobile < 640 px : menu masqué, ouvert depuis la barre du haut.
  */
-export function CadreApplication({ contexte, utilisateur, onDeconnexion }: Props) {
+export function CadreApplication({ contexte }: Props) {
   const [menuMobileOuvert, setMenuMobileOuvert] = useState(false);
 
   return (
@@ -36,8 +35,6 @@ export function CadreApplication({ contexte, utilisateur, onDeconnexion }: Props
       <div className="flex min-w-0 flex-1 flex-col">
         <BarreHaut
           contexte={contexte}
-          utilisateur={utilisateur}
-          onDeconnexion={onDeconnexion}
           onOuvrirMenu={() => setMenuMobileOuvert(true)}
         />
         <main className="flex-1 overflow-y-auto">

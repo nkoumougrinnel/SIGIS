@@ -1,11 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import { appelerApi } from "@/lib/api";
+import { useSession } from "@/lib/session";
 
 type Sante = { statut: string };
 
-/** Tableau de bord (F15) : contenu par rôle au lot 6. Au lot 0, il vérifie la liaison avec l'API. */
+/** Tableau de bord (F15) : contenu par rôle au lot 6. En attendant, il vérifie la liaison avec l'API. */
 export function TableauDeBord() {
+  const { utilisateur } = useSession();
   const sante = useQuery({
     queryKey: ["sante"],
     queryFn: () => appelerApi<Sante>("/sante/"),
@@ -16,7 +18,7 @@ export function TableauDeBord() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
         <h1>Tableau de bord</h1>
-        <p className="text-text-muted">Bienvenue sur SIGIS.</p>
+        <p className="text-text-muted">Bonjour {utilisateur?.nom_court}. Bienvenue sur SIGIS.</p>
       </header>
 
       <section className="max-w-md rounded-lg border border-border bg-surface p-4">

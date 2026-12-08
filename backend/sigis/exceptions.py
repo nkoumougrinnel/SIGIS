@@ -87,9 +87,14 @@ def gestionnaire_exceptions(exc, context):
         return response
 
     codes = exc.get_codes()
+    detail = exc.detail
+    if isinstance(detail, dict):
+        # simplejwt (jeton invalide ou expiré) : {"detail": ..., "code": ..., "messages": [...]}.
+        codes = detail.get("code", codes)
+        detail = detail.get("detail", exc.default_detail)
     response.data = {
-        "code": codes if isinstance(codes, str) else exc.default_code,
-        "detail": str(exc.detail),
+        "code": str(codes) if isinstance(codes, str) else exc.default_code,
+        "detail": str(detail),
         "erreurs": {},
     }
     return response

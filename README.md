@@ -14,7 +14,8 @@ Clients (React, Android, Postman)  →  API Django REST (/api/v1, JWT)  →  Pos
 cp .env.example .env
 docker compose up --build
 docker compose exec api python manage.py migrate
-docker compose exec api python manage.py seed_demo
+docker compose exec api python manage.py createsuperuser   # premier administrateur
+docker compose exec api python manage.py seed_demo         # données de démo (lot 2)
 ```
 
 Puis ouvrir `http://<adresse IP du PC serveur>` depuis n'importe quel appareil du même Wi-Fi.

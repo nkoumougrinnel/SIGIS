@@ -5,6 +5,7 @@ from . import views
 
 api_v1 = [
     path("sante/", views.sante, name="sante"),
+    path("", include("comptes.urls")),
 ]
 
 urlpatterns = [
