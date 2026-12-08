@@ -11,6 +11,7 @@ api_v1 = [
     path("", include("admission.urls")),
     path("", include("notes.urls")),
     path("", include("resultats.urls")),
+    path("", include("tableaux.urls")),
 ]
 
 urlpatterns = [

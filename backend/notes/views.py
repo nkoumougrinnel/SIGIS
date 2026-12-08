@@ -117,6 +117,52 @@ class SoumettreNotesView(APIView):
         return Response(feuille(affectation, type_))
 
 
+def composantes_a_publier(filtres=None):
+    """Composantes soumises en attente de publication, groupées par EC, section et type (F11)."""
+    filtres = filtres or {}
+    lignes = (
+        Note.objects.filter(statut=Note.Statut.SOUMISE)
+        .values("ligne__ec_id", "type", "ligne__inscription__classe_id", "ligne__inscription__groupe_tp_id")
+        .annotate(soumise_le=Max("soumise_le"))
+    )
+    groupes = defaultdict(lambda: {"soumise_le": None})
+    for ligne in lignes:
+        section_id = ligne["ligne__inscription__groupe_tp_id" if ligne["type"] == Note.Type.TP else "ligne__inscription__classe_id"]
+        if section_id is None:
+            continue
+        groupe = groupes[(ligne["ligne__ec_id"], section_id, ligne["type"])]
+        groupe["soumise_le"] = max(filter(None, [groupe["soumise_le"], ligne["soumise_le"]]), default=None)
+    ecs = EC.objects.select_related("ue").in_bulk({cle[0] for cle in groupes})
+    sections = Section.objects.in_bulk({cle[1] for cle in groupes})
+    affectations = {
+        (a.ec_id, a.section_id): a
+        for a in Affectation.objects.select_related("enseignant").filter(
+            ec_id__in=ecs.keys(), section_id__in=sections.keys()
+        )
+    }
+    resultat = []
+    for (ec_id, section_id, type_), groupe in groupes.items():
+        ec, section = ecs[ec_id], sections[section_id]
+        if (
+            (filtres.get("niveau") and str(section.niveau) != filtres["niveau"])
+            or (filtres.get("ec") and str(ec_id) != filtres["ec"])
+            or (filtres.get("section") and str(section_id) != filtres["section"])
+        ):
+            continue
+        affectation = affectations.get((ec_id, section_id))
+        resultat.append(
+            {
+                "ec": {"id": ec.id, "code": ec.code, "intitule": ec.intitule, "ue": ec.ue.code},
+                "section": {"id": section.id, "libelle": section.libelle},
+                "type": type_,
+                "soumise_le": groupe["soumise_le"],
+                "enseignant": affectation.enseignant.nom_complet if affectation else None,
+            }
+        )
+    resultat.sort(key=lambda r: (r["soumise_le"] is None, r["soumise_le"]))
+    return resultat
+
+
 class NotesAPublierView(APIView):
     """GET /notes/a-publier/ — Scolarité · F11 : ec, section, type, soumise_le, enseignant."""
 
@@ -131,48 +177,7 @@ class NotesAPublierView(APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request):
-        lignes = (
-            Note.objects.filter(statut=Note.Statut.SOUMISE)
-            .values("ligne__ec_id", "type", "ligne__inscription__classe_id", "ligne__inscription__groupe_tp_id")
-            .annotate(soumise_le=Max("soumise_le"))
-        )
-        groupes = defaultdict(lambda: {"soumise_le": None})
-        for ligne in lignes:
-            section_id = ligne["ligne__inscription__groupe_tp_id" if ligne["type"] == Note.Type.TP else "ligne__inscription__classe_id"]
-            if section_id is None:
-                continue
-            groupe = groupes[(ligne["ligne__ec_id"], section_id, ligne["type"])]
-            groupe["soumise_le"] = max(filter(None, [groupe["soumise_le"], ligne["soumise_le"]]), default=None)
-        ecs = EC.objects.select_related("ue").in_bulk({cle[0] for cle in groupes})
-        sections = Section.objects.in_bulk({cle[1] for cle in groupes})
-        affectations = {
-            (a.ec_id, a.section_id): a
-            for a in Affectation.objects.select_related("enseignant").filter(
-                ec_id__in=ecs.keys(), section_id__in=sections.keys()
-            )
-        }
-        filtres = {cle: request.query_params.get(cle) for cle in ("niveau", "ec", "section")}
-        resultat = []
-        for (ec_id, section_id, type_), groupe in groupes.items():
-            ec, section = ecs[ec_id], sections[section_id]
-            if (
-                (filtres["niveau"] and str(section.niveau) != filtres["niveau"])
-                or (filtres["ec"] and str(ec_id) != filtres["ec"])
-                or (filtres["section"] and str(section_id) != filtres["section"])
-            ):
-                continue
-            affectation = affectations.get((ec_id, section_id))
-            resultat.append(
-                {
-                    "ec": {"id": ec.id, "code": ec.code, "intitule": ec.intitule, "ue": ec.ue.code},
-                    "section": {"id": section.id, "libelle": section.libelle},
-                    "type": type_,
-                    "soumise_le": groupe["soumise_le"],
-                    "enseignant": affectation.enseignant.nom_complet if affectation else None,
-                }
-            )
-        resultat.sort(key=lambda r: (r["soumise_le"] is None, r["soumise_le"]))
-        return Response(resultat)
+        return Response(composantes_a_publier({cle: request.query_params.get(cle) for cle in ("niveau", "ec", "section")}))
 
 
 class PublierView(APIView):

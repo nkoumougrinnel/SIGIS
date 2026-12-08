@@ -109,3 +109,39 @@ def resultats_semestre(inscription, semestre, publiees_seulement=True, avant_rat
         else None,
         "decision": inscription.decision,
     }
+
+
+def semestres_du_niveau(inscription):
+    return (2 * inscription.niveau - 1, 2 * inscription.niveau)
+
+
+def semestre_par_defaut(inscription):
+    """Dernier semestre du niveau ayant une note publiée, sinon le premier du niveau."""
+    premier, second = semestres_du_niveau(inscription)
+    publiees = Note.objects.filter(ligne__inscription=inscription, statut=Note.Statut.PUBLIEE)
+    if publiees.filter(ligne__ec__ue__semestre=second).exists():
+        return second
+    return premier
+
+
+def resultats_publies(inscription, semestre):
+    """Ce que voit l'étudiant (F14, RG-NOT-05) : seules les UE ayant au moins une note publiée.
+
+    Semestre sans note publiée : ues [], moyenne null, crédits {acquis: 0, total}, rattrapage null.
+    """
+    resultats = resultats_semestre(inscription, semestre)
+    ues = [ue for ue in resultats["ues"] if any(ec["notes"] for ec in ue["ecs"])]
+    if not ues:
+        resultats.update(moyenne=None, rattrapage=None)
+        resultats["credits"]["acquis"] = 0
+    resultats["ues"] = ues
+    classe = inscription.classe
+    resultats.update(
+        {
+            "niveau": inscription.niveau,
+            "specialite": inscription.specialite.code,
+            "classe": classe.nom if classe else None,
+            "semestres": list(semestres_du_niveau(inscription)),
+        }
+    )
+    return resultats
