@@ -16,6 +16,8 @@ export type Moi = {
   role: Role;
   role_libelle: string;
   mdp_provisoire: boolean;
+  /** Hors contrat : matricule de l'étudiant (contexte de la barre du haut, maquette Mes-notes). */
+  matricule?: string;
 };
 
 type ReponseConnexion = {
@@ -28,6 +30,8 @@ type ContexteSession = {
   utilisateur: Moi | null;
   chargement: boolean;
   connecter: (identifiant: string, motDePasse: string) => Promise<Moi>;
+  /** Ouvre la session avec des jetons déjà obtenus (création du compte candidat, F06). */
+  ouvrirSession: (jetons: { access: string; refresh: string }) => Promise<Moi>;
   deconnecter: () => void;
 };
 
@@ -81,14 +85,28 @@ export function FournisseurSession({ children }: { children: ReactNode }) {
     [clientRequetes],
   );
 
+  const ouvrirSession = useCallback(
+    async (jetons: { access: string; refresh: string }) => {
+      enregistrerJetons(jetons);
+      const utilisateur = await clientRequetes.fetchQuery({
+        queryKey: CLE_MOI,
+        queryFn: () => appelerApi<Moi>("/auth/moi/"),
+      });
+      setConnecte(true);
+      return utilisateur;
+    },
+    [clientRequetes],
+  );
+
   const valeur = useMemo<ContexteSession>(
     () => ({
       utilisateur: connecte ? (moi.data ?? null) : null,
       chargement: connecte && moi.isPending,
       connecter,
+      ouvrirSession,
       deconnecter,
     }),
-    [connecte, moi.data, moi.isPending, connecter, deconnecter],
+    [connecte, moi.data, moi.isPending, connecter, ouvrirSession, deconnecter],
   );
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;

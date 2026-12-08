@@ -20,13 +20,14 @@ export function App() {
       />
 
       <Route element={<RouteConnectee />}>
-        {/* Contexte provisoire : année et semestre au lot 2, matricule de l'étudiant au lot 3. */}
-        <Route element={<CadreApplication contexte="SUP'PTIC · Cycle ITT" />}>
+        <Route element={<CadreApplication />}>
           <Route index element={<TableauDeBord />} />
           <Route path="mon-compte" element={<MonCompte />} />
+
           <Route element={<RouteRole roles={["ADMIN"]} />}>
             <Route path="comptes" element={<ComptesPersonnel />} />
           </Route>
+
           <Route path="*" element={<PageIntrouvable />} />
         </Route>
       </Route>

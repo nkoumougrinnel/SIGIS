@@ -29,7 +29,10 @@ export function BarreHaut({ contexte, onOuvrirMenu }: Props) {
 
         {utilisateur && (
           <>
-            <span className="hidden text-label text-ink sm:inline">{utilisateur.nom_court}</span>
+            <span className="hidden text-label text-ink sm:inline">
+              {utilisateur.nom_court}
+              {(utilisateur.role === "ADMIN" || utilisateur.role === "SCOLARITE") && ` · ${utilisateur.role_libelle}`}
+            </span>
             <Button variant="link" size="inline" onClick={deconnecter}>
               Se déconnecter
             </Button>

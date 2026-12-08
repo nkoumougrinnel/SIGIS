@@ -1,21 +1,19 @@
 import { useState } from "react";
 import { Outlet } from "react-router";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { SIMULATION } from "@/lib/api";
 import { BarreHaut } from "./BarreHaut";
+import { useContexteBarre } from "./contexte";
 import { MenuLateral } from "./MenuLateral";
-
-type Props = {
-  /** Contexte de la barre du haut : année et semestre (lot 2), ou matricule pour l'étudiant (lot 3). */
-  contexte?: string;
-};
 
 /**
  * Cadre commun à tous les écrans connectés : menu latéral, barre du haut, contenu.
  * Bureau ≥ 1024 px : menu ouvert ; tablette 640 à 1023 px : icônes seules ;
  * mobile < 640 px : menu masqué, ouvert depuis la barre du haut.
  */
-export function CadreApplication({ contexte }: Props) {
+export function CadreApplication() {
   const [menuMobileOuvert, setMenuMobileOuvert] = useState(false);
+  const contexte = useContexteBarre();
 
   return (
     <div className="flex h-dvh bg-bg">
@@ -40,6 +38,9 @@ export function CadreApplication({ contexte }: Props) {
         <main className="flex-1 overflow-y-auto">
           <div className="w-full max-w-content p-4 sm:p-8">
             <Outlet />
+            {SIMULATION && (
+              <p className="mt-8 text-caption text-text-muted">Données d'exemple : l'API est simulée (VITE_SIMULATION).</p>
+            )}
           </div>
         </main>
       </div>

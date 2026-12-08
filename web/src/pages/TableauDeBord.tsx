@@ -1,47 +1,107 @@
 import { useQuery } from "@tanstack/react-query";
-import { CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import { CalendarDays, CircleCheck, ListChecks } from "lucide-react";
+import { Link } from "react-router";
+import { BadgeStatut, Chargement, EnTetePage, ErreurChargement, EtatVide } from "@/components/commun";
+import { Card, CardTitle, CarteChiffre } from "@/components/ui/card";
 import { appelerApi } from "@/lib/api";
+import { formaterDate, formaterNote } from "@/lib/format";
 import { useSession } from "@/lib/session";
+import type { TableauDeBord as Donnees } from "@/lib/types";
 
-type Sante = { statut: string };
+const PHRASES: Record<string, string> = {
+  ADMIN: "Voici ce qui demande votre attention.",
+  SCOLARITE: "Voici ce qui demande votre attention.",
+  ENSEIGNANT: "Voici vos échéances et ce qui reste à faire.",
+  ETUDIANT: "Voici vos résultats et vos prochaines échéances.",
+  CANDIDAT: "Voici où en est votre dossier d'admission.",
+};
 
-/** Tableau de bord (F15) : contenu par rôle au lot 6. En attendant, il vérifie la liaison avec l'API. */
+/** F15 · Tableau de bord par rôle (maquettes Admin-tableau, Enseignant-tableau). */
 export function TableauDeBord() {
   const { utilisateur } = useSession();
-  const sante = useQuery({
-    queryKey: ["sante"],
-    queryFn: () => appelerApi<Sante>("/sante/"),
-    retry: false,
-  });
+  const tableau = useQuery({ queryKey: ["tableau-de-bord"], queryFn: () => appelerApi<Donnees>("/tableau-de-bord/") });
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1>Tableau de bord</h1>
-        <p className="text-text-muted">Bonjour {utilisateur?.nom_court}. Bienvenue sur SIGIS.</p>
-      </header>
+      <EnTetePage
+        titre="Tableau de bord"
+        description={`Bonjour ${utilisateur?.nom_court ?? ""}. ${PHRASES[utilisateur?.role ?? ""] ?? ""}`}
+      />
 
-      <section className="max-w-md rounded-lg border border-border bg-surface p-4">
-        <p className="text-caption text-text-muted">Serveur SIGIS</p>
-        {sante.isPending && (
-          <p className="mt-2 flex items-center gap-2 text-body-sm text-text-muted" role="status">
-            <LoaderCircle className="size-4 animate-spin" aria-hidden />
-            Vérification en cours…
-          </p>
-        )}
-        {sante.isSuccess && (
-          <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-success-bg px-3 py-1 text-label text-success">
-            <CircleCheck className="size-4" aria-hidden />
-            Le serveur répond
-          </p>
-        )}
-        {sante.isError && (
-          <div className="mt-2 flex items-start gap-2 rounded-md bg-danger-bg p-3 text-body-sm text-danger" role="alert">
-            <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <p>{sante.error.message}</p>
+      {tableau.isPending && <Chargement texte="Chargement du tableau de bord…" />}
+      {tableau.isError && <ErreurChargement erreur={tableau.error} onReessayer={() => tableau.refetch()} />}
+
+      {tableau.data && (
+        <>
+          {tableau.data.indicateurs.length > 0 && (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {tableau.data.indicateurs.map((indicateur) => (
+                <CarteChiffre key={indicateur.libelle} libelle={indicateur.libelle} valeur={afficherValeur(indicateur.valeur)} />
+              ))}
+            </div>
+          )}
+
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+            <Card className="p-6">
+              <CardTitle>À faire</CardTitle>
+              {tableau.data.taches.length === 0 ? (
+                <EtatVide icone={CircleCheck}>Rien ne demande votre attention pour l'instant.</EtatVide>
+              ) : (
+                <ul className="mt-4 border-t border-border">
+                  {tableau.data.taches.map((tache) => (
+                    <li key={tache.titre + tache.detail} className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 last:border-0">
+                      <div className="min-w-0">
+                        <p className="text-label text-ink">{tache.titre}</p>
+                        <p className="text-body-sm text-text-muted">{tache.detail}</p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <BadgeStatut statut={tache.statut} />
+                        <Link to={tache.lien.chemin} className="text-label text-action underline underline-offset-4 hover:text-action-hover">
+                          {tache.lien.libelle} ›
+                        </Link>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+
+            <Card className="p-6">
+              <CardTitle>Calendrier</CardTitle>
+              {tableau.data.calendrier.length === 0 ? (
+                <EtatVide icone={CalendarDays}>Aucune échéance à venir.</EtatVide>
+              ) : (
+                <ul className="mt-4 border-t border-border">
+                  {tableau.data.calendrier.map((evenement) => (
+                    <li key={evenement.libelle} className="border-b border-border py-3 last:border-0">
+                      <p className="text-body-sm text-ink">{evenement.libelle}</p>
+                      <p className="text-caption text-text-muted">{dates(evenement.debut, evenement.fin)}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
           </div>
-        )}
-      </section>
+        </>
+      )}
+
+      {tableau.data && tableau.data.indicateurs.length === 0 && tableau.data.taches.length === 0 && tableau.data.calendrier.length === 0 && (
+        <EtatVide icone={ListChecks}>Votre tableau de bord est vide pour l'instant.</EtatVide>
+      )}
     </div>
   );
+}
+
+/** Valeur d'indicateur telle que renvoyée par le serveur, mise en forme seulement (dates, notes, absence). */
+function afficherValeur(valeur: string | number | null): string | number {
+  if (valeur === null) return "—";
+  if (typeof valeur === "number") return Number.isInteger(valeur) ? valeur : formaterNote(valeur);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(valeur)) return formaterDate(valeur);
+  return valeur;
+}
+
+function dates(debut: string | null, fin: string | null) {
+  if (debut && fin) return `Du ${formaterDate(debut)} au ${formaterDate(fin)}`;
+  if (fin) return `Jusqu'au ${formaterDate(fin)}`;
+  return formaterDate(debut);
 }

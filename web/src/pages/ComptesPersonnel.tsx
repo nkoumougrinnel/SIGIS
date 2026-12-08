@@ -9,6 +9,7 @@ import { Card, CardTitle, CarteChiffre } from "@/components/ui/card";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { appelerApi, ErreurApi, type Page } from "@/lib/api";
+import { copier } from "@/lib/copier";
 import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -285,23 +286,6 @@ function Pagination({
       </div>
     </div>
   );
-}
-
-async function copier(texte: string) {
-  // navigator.clipboard n'existe qu'en HTTPS ou sur localhost ; sur le réseau local de démo, repli.
-  if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(texte);
-    return;
-  }
-  const zone = document.createElement("textarea");
-  zone.value = texte;
-  zone.setAttribute("readonly", "");
-  zone.style.position = "fixed";
-  zone.style.opacity = "0";
-  document.body.appendChild(zone);
-  zone.select();
-  document.execCommand("copy");
-  zone.remove();
 }
 
 function CarteMotDePasseProvisoire({ provisoire, onTerminer }: { provisoire: Provisoire; onTerminer: () => void }) {

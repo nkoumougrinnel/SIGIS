@@ -1,4 +1,9 @@
-import { LayoutDashboard, UserRound, UsersRound, type LucideIcon } from "lucide-react";
+import {
+  LayoutDashboard,
+  UserRound,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
 import type { Role } from "@/lib/session";
 
 export type EntreeMenu = {
@@ -10,11 +15,12 @@ export type EntreeMenu = {
 };
 
 /**
- * Entrées du menu latéral, dans l'ordre d'affichage. « Tableau de bord » vient
- * toujours en premier ; les écrans de chaque rôle s'ajoutent avec leur lot.
+ * Entrées du menu latéral, dans l'ordre d'affichage (une par écran du rôle).
+ * « Tableau de bord » vient toujours en premier.
  */
 const entrees: EntreeMenu[] = [
   { libelle: "Tableau de bord", chemin: "/", icone: LayoutDashboard },
+  // Administrateur (maquettes Admin-*)
   { libelle: "Comptes du personnel", chemin: "/comptes", icone: UsersRound, roles: ["ADMIN"] },
 ];
 
