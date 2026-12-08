@@ -4,6 +4,8 @@ import { RouteConnectee, RoutePublique, RouteRole } from "@/components/Gardes";
 import { Affectations } from "@/pages/admin/Affectations";
 import { AnneeAcademique } from "@/pages/admin/AnneeAcademique";
 import { Structure } from "@/pages/admin/Structure";
+import { CreerCompte } from "@/pages/candidat/CreerCompte";
+import { MonDossier } from "@/pages/candidat/MonDossier";
 import { ComptesPersonnel } from "@/pages/ComptesPersonnel";
 import { Connexion } from "@/pages/Connexion";
 import { MesAffectations } from "@/pages/enseignant/MesAffectations";
@@ -32,6 +34,14 @@ export function App() {
         element={
           <RoutePublique>
             <Connexion />
+          </RoutePublique>
+        }
+      />
+      <Route
+        path="creer-compte"
+        element={
+          <RoutePublique>
+            <CreerCompte />
           </RoutePublique>
         }
       />
@@ -69,6 +79,10 @@ export function App() {
             <Route path="mes-notes" element={<MesNotes />} />
             <Route path="mon-inscription" element={<MonInscription />} />
             <Route path="mes-documents" element={<MesDocuments />} />
+          </Route>
+
+          <Route element={<RouteRole roles={["CANDIDAT"]} />}>
+            <Route path="mon-dossier" element={<MonDossier />} />
           </Route>
 
           <Route path="*" element={<PageIntrouvable />} />

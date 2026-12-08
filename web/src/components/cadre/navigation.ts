@@ -3,6 +3,7 @@ import {
   CalendarDays,
   FileCheck2,
   FileText,
+  FolderOpen,
   KeyRound,
   LayoutDashboard,
   Link2,
@@ -48,6 +49,8 @@ const entrees: EntreeMenu[] = [
   { libelle: "Mes notes", chemin: "/mes-notes", icone: BookOpen, roles: ["ETUDIANT"] },
   { libelle: "Mon inscription", chemin: "/mon-inscription", icone: SquareCheckBig, roles: ["ETUDIANT"] },
   { libelle: "Mes documents", chemin: "/mes-documents", icone: FileText, roles: ["ETUDIANT"] },
+  // Candidat
+  { libelle: "Mon dossier", chemin: "/mon-dossier", icone: FolderOpen, roles: ["CANDIDAT"] },
 ];
 
 export function entreesDuRole(role: Role | undefined): EntreeMenu[] {
