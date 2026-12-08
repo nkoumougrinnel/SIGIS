@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens de couleur de docs/design-system/tokens.json, thème sombre. Ne pas écrire de couleur ailleurs. -->
+<resources>
+    <!-- Fond de page. -->
+    <color name="bg">#0B1622</color>
+    <!-- Cartes, barre du haut, menus, fenêtres. -->
+    <color name="surface">#13212F</color>
+    <!-- Bordures de cartes, séparateurs, lignes de tableau. -->
+    <color name="border">#1E3142</color>
+    <!-- Titres et texte principal, sur bg et surface. -->
+    <color name="ink">#EEF4F8</color>
+    <!-- Texte courant des paragraphes et des tableaux, sur bg et surface. -->
+    <color name="text">#CBD5E1</color>
+    <!-- Texte secondaire : dates, aides, libellés de champ, sur bg et surface. -->
+    <color name="text_muted">#A9BACB</color>
+    <!-- Turquoise de marque : tuile de l'icône d'appli, logo en thème clair, grands aplats. Jamais pour du texte de taille normale sur blanc (4,1:1). -->
+    <color name="brand">#1F8A8A</color>
+    <!-- Couleur du symbole et du mot SIGIS dans l'interface. -->
+    <color name="logo">#FFFFFF</color>
+    <!-- Boutons principaux, liens, onglet actif, sélection. -->
+    <color name="action">#3FBDB6</color>
+    <!-- Survol et état pressé des éléments action. -->
+    <color name="action_hover">#5FD0C9</color>
+    <!-- Texte et icônes posés sur action. -->
+    <color name="on_action">#0B1622</color>
+    <!-- Anneau de focus clavier, 3 px, décalé de 2 px. -->
+    <color name="focus_ring">#3FBDB6</color>
+    <!-- Texte du statut Validé, Admis, Publié, sur success-bg. -->
+    <color name="success">#4ADE80</color>
+    <!-- Fond du badge succès. -->
+    <color name="success_bg">#123A2A</color>
+    <!-- Texte du statut En attente, Complément demandé, Admis avec dette, sur warning-bg. -->
+    <color name="warning">#FBBF24</color>
+    <!-- Fond du badge attente. -->
+    <color name="warning_bg">#3A2E0F</color>
+    <!-- Texte du statut Rejeté, Redouble, erreurs de champ, sur danger-bg ou surface. -->
+    <color name="danger">#F87171</color>
+    <!-- Fond du badge et des alertes d'erreur. -->
+    <color name="danger_bg">#3B1717</color>
+    <!-- Fond du menu latéral : turquoise de la marque en clair (prolonge la tuile de l'icône ; #1F8A8A est trop clair pour le texte blanc) ; en sombre, bleu presque noir entre bg et surface, pour que le menu reste en retrait du contenu. -->
+    <color name="nav_bg">#0F1D2C</color>
+    <!-- Bord droit du menu latéral ; en sombre, le sépare du fond bg. -->
+    <color name="nav_border">#1E3142</color>
+    <!-- Libellés et icônes du menu au repos, sur nav-bg (4,9:1 en clair, 11,5:1 en sombre). -->
+    <color name="nav_text">#CBD5E1</color>
+    <!-- Libellé de l'entrée active et au survol, sur nav-bg ou nav-active-bg. -->
+    <color name="nav_text_active">#FFFFFF</color>
+    <!-- Fond de l'entrée active et du survol dans le menu (texte blanc 7,9:1 en clair, 12,6:1 en sombre). -->
+    <color name="nav_active_bg">#1B3550</color>
+    <!-- Trait de 3 px à gauche de l'entrée active du menu : blanc en clair, turquoise vif en sombre. -->
+    <color name="nav_indicator">#3FBDB6</color>
+    <!-- Fond des badges et périodes neutres (Soumis, Brouillon, Fermée, Pas encore publié), texte text-muted (6,9:1 en clair, 6,7:1 en sombre) ; fond des sélecteurs segmentés. -->
+    <color name="neutral_bg">#1A2B3D</color>
+    <!-- Fond léger de sélection : ligne ou élément sélectionné, badge de rôle (Titulaire), onglet actif de la barre Android, pastille d'initiales ; texte action posé dessus (4,9:1 en clair, 5,6:1 en sombre). -->
+    <color name="action_subtle">#123737</color>
+    <!-- Texte d'un bouton ou d'un contrôle désactivé (exempté de contraste par WCAG). -->
+    <color name="text_disabled">#5B6B7C</color>
+</resources>
