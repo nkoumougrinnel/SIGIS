@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router";
 import { ChampTexte } from "@/components/formulaire";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -79,6 +80,12 @@ export function Connexion() {
 
         <p className="mt-4 text-center text-body-sm text-text-muted">
           Mot de passe oublié ? Adressez-vous à la scolarité ou à l'administrateur.
+        </p>
+        <p className="mt-2 text-center text-body-sm text-text-muted">
+          Admis au concours ?{" "}
+          <Link to="/creer-compte" className="text-action underline underline-offset-4 hover:text-action-hover">
+            Créer votre compte candidat
+          </Link>
         </p>
       </main>
     </div>

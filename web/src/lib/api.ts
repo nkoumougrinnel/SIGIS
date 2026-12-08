@@ -80,8 +80,9 @@ function rafraichirAcces(): Promise<boolean> {
 
 // --- Appels ------------------------------------------------------------------
 
-type Options = {
+export type Options = {
   methode?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+  /** Objet envoyé en JSON, ou FormData pour un envoi de fichier (multipart). */
   corps?: unknown;
   /** Faux pour la connexion : n'envoie pas de jeton et ne tente pas de rafraîchissement. */
   authentifie?: boolean;
@@ -93,14 +94,16 @@ function estCorpsErreur(valeur: unknown): valeur is CorpsErreur {
 
 async function envoyer(chemin: string, { methode = "GET", corps, authentifie = true }: Options): Promise<Response> {
   const entetes: Record<string, string> = { Accept: "application/json" };
-  if (corps !== undefined) entetes["Content-Type"] = "application/json";
+  const multipart = corps instanceof FormData;
+  // Multipart : le navigateur pose lui-même Content-Type avec la frontière.
+  if (corps !== undefined && !multipart) entetes["Content-Type"] = "application/json";
   const jetons = authentifie ? lireJetons() : null;
   if (jetons) entetes.Authorization = `Bearer ${jetons.access}`;
   try {
     return await fetch(`${API_URL}${chemin}`, {
       method: methode,
       headers: entetes,
-      body: corps === undefined ? undefined : JSON.stringify(corps),
+      body: corps === undefined ? undefined : multipart ? corps : JSON.stringify(corps),
     });
   } catch {
     throw new ErreurApi(0, {
@@ -111,10 +114,26 @@ async function envoyer(chemin: string, { methode = "GET", corps, authentifie = t
   }
 }
 
-/** Appelle l'API et renvoie le JSON ; lève une ErreurApi au format commun sinon. */
-export async function appelerApi<T>(chemin: string, options: Options = {}): Promise<T> {
-  let reponse = await envoyer(chemin, options);
+// --- Simulation ----------------------------------------------------------------
 
+/**
+ * VITE_SIMULATION=1 (avec VITE_SIMULATION_HORS_LIGNE=1) : les appels sont servis par
+ * src/simulation (réponses conformes à docs/api.md), pour travailler sans serveur.
+ * Désactivée par défaut : le build de production appelle toujours l'API réelle.
+ */
+export const SIMULATION = import.meta.env.VITE_SIMULATION === "1";
+
+async function reponseSimulee(chemin: string, options: Options): Promise<Response | null> {
+  if (!SIMULATION) return null;
+  const { simuler } = await import("@/simulation");
+  return simuler(chemin, options);
+}
+
+async function obtenirReponse(chemin: string, options: Options): Promise<Response> {
+  const simulee = await reponseSimulee(chemin, options);
+  if (simulee) return simulee;
+
+  let reponse = await envoyer(chemin, options);
   // Jeton d'accès expiré (30 min) : on le renouvelle une fois avec le jeton de rafraîchissement.
   if (reponse.status === 401 && options.authentifie !== false && lireJetons()) {
     if (await rafraichirAcces()) {
@@ -124,17 +143,56 @@ export async function appelerApi<T>(chemin: string, options: Options = {}): Prom
       window.dispatchEvent(new Event(EVENEMENT_SESSION_EXPIREE));
     }
   }
+  return reponse;
+}
 
-  if (reponse.status === 204) return undefined as T;
+async function lireErreur(reponse: Response): Promise<ErreurApi> {
   const corps: unknown = await reponse.json().catch(() => null);
+  return new ErreurApi(
+    reponse.status,
+    estCorpsErreur(corps)
+      ? corps
+      : { code: "erreur_serveur", detail: "Le serveur a renvoyé une réponse inattendue.", erreurs: {} },
+  );
+}
 
-  if (!reponse.ok) {
-    throw new ErreurApi(
-      reponse.status,
-      estCorpsErreur(corps)
-        ? corps
-        : { code: "erreur_serveur", detail: "Le serveur a renvoyé une réponse inattendue.", erreurs: {} },
-    );
+/** Appelle l'API et renvoie le JSON ; lève une ErreurApi au format commun sinon. */
+export async function appelerApi<T>(chemin: string, options: Options = {}): Promise<T> {
+  const reponse = await obtenirReponse(chemin, options);
+  if (!reponse.ok) throw await lireErreur(reponse);
+  if (reponse.status === 204) return undefined as T;
+  return (await reponse.json().catch(() => null)) as T;
+}
+
+/** Télécharge un fichier protégé (PDF, pièce) avec le jeton ; lève une ErreurApi sinon. */
+export async function telechargerFichier(chemin: string): Promise<Blob> {
+  const reponse = await obtenirReponse(chemin, {});
+  if (!reponse.ok) throw await lireErreur(reponse);
+  return reponse.blob();
+}
+
+/** Télécharge un fichier et le propose à l'enregistrement sous le nom donné. */
+export async function enregistrerFichier(chemin: string, nom: string): Promise<void> {
+  const blob = await telechargerFichier(chemin);
+  const url = URL.createObjectURL(blob);
+  const lien = document.createElement("a");
+  lien.href = url;
+  lien.download = nom;
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/** Toutes les pages d'une liste paginée (listes de choix : enseignants, sections). */
+export async function toutesLesPages<T>(chemin: string): Promise<T[]> {
+  const separateur = chemin.includes("?") ? "&" : "?";
+  const resultats: T[] = [];
+  for (let page = 1; page <= 50; page++) {
+    const reponse = await appelerApi<Page<T> | T[]>(`${chemin}${separateur}page=${page}`);
+    if (Array.isArray(reponse)) return reponse;
+    resultats.push(...reponse.results);
+    if (!reponse.next) break;
   }
-  return corps as T;
+  return resultats;
 }
