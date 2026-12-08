@@ -51,7 +51,7 @@ class PublicationSerializer(serializers.Serializer):
 
     ec = serializers.PrimaryKeyRelatedField(queryset=EC.objects.select_related("ue"))
     section = serializers.PrimaryKeyRelatedField(queryset=Section.objects.select_related("annee"))
-    type = serializers.ChoiceField(choices=[Note.Type.CC, Note.Type.TP, Note.Type.SN, Note.Type.NOTE])
+    type = serializers.ChoiceField(choices=Note.Type.choices)
 
     def validate(self, attrs):
         # Le TP se publie par groupe de TP, les autres composantes par classe (RG-NOT-03).

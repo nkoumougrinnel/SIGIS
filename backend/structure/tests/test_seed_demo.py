@@ -105,3 +105,19 @@ def test_seed_demo_notes_coherentes_avec_les_maquettes():
     toutes = resultats_semestre(inscription, 1, publiees_seulement=False)
     assert toutes["moyenne"] == 11.86
     assert toutes["credits"] == {"acquis": 23, "total": 30}
+
+
+def test_seed_demo_scenario_7_admis_avec_dette():
+    from resultats.cloture import apercu
+
+    call_command("seed_demo", stdout=open("/dev/null", "w"))
+    annee = AnneeAcademique.objects.get(libelle="2026-2027")
+
+    resultat = apercu(annee)
+
+    assert resultat["annee_suivante"] == "2027-2028"
+    serge = next(e for e in resultat["etudiants"] if e["matricule"] == "25T031")
+    assert (serge["credits"], serge["decision"], serge["niveau_suivant"]) == (48, "ADMIS_AVEC_DETTE", 2)
+    assert sorted(serge["dettes"]) == ["IT121", "IT122", "IT123", "IT221", "IT222"]
+    # Tant que les notes d'IT141 ne sont pas publiées, la clôture est bloquée.
+    assert [b["code"] for b in resultat["bloquants"]] == ["notes_non_publiees"]

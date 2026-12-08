@@ -43,9 +43,9 @@ def _nombre(valeur):
 
 def feuille(affectation, type_):
     """Contenu de la feuille de saisie : période, pondération, lignes (docs/api.md)."""
-    lignes = list(services.lignes_de_la_section(affectation.ec, affectation.section))
+    lignes = services.lignes_de_la_feuille(affectation, type_)
     notes = services.notes_de_la_feuille(lignes, type_)
-    periode = services.periode_de_saisie(affectation)
+    periode = services.periode_de_saisie(affectation, type_)
     ec = affectation.ec
     return {
         "affectation": affectation.id,
