@@ -1,0 +1,330 @@
+{
+  "id": 1,
+  "statut": "VALIDEE",
+  "statut_libelle": "Validée",
+  "annee": "2026-2027",
+  "annee_id": 1,
+  "niveau": 1,
+  "specialite": "TC",
+  "classe": "A",
+  "classe_id": 1,
+  "groupe_tp": "G2",
+  "groupe_tp_id": 4,
+  "decision": null,
+  "ues": [
+    {
+      "code": "IT11",
+      "semestre": 1,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 5,
+      "valide_a": 10.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 1,
+          "id": 1,
+          "code": "IT111",
+          "intitule": "Analyse 1",
+          "en_dette": false
+        },
+        {
+          "ligne": 2,
+          "id": 2,
+          "code": "IT112",
+          "intitule": "Algèbre 1",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT12",
+      "semestre": 1,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 7,
+      "valide_a": 10.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 3,
+          "id": 3,
+          "code": "IT121",
+          "intitule": "Optique",
+          "en_dette": false
+        },
+        {
+          "ligne": 4,
+          "id": 4,
+          "code": "IT122",
+          "intitule": "Électromagnétisme et électrostatique",
+          "en_dette": false
+        },
+        {
+          "ligne": 5,
+          "id": 5,
+          "code": "IT123",
+          "intitule": "Électrocinétique et circuits électriques",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT13",
+      "semestre": 1,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 7,
+      "valide_a": 12.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 6,
+          "id": 6,
+          "code": "IT131",
+          "intitule": "Algorithmique et structures de données",
+          "en_dette": false
+        },
+        {
+          "ligne": 7,
+          "id": 7,
+          "code": "IT132",
+          "intitule": "Programmation (langage C)",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT14",
+      "semestre": 1,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 7,
+      "valide_a": 12.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 8,
+          "id": 8,
+          "code": "IT141",
+          "intitule": "Concepts fondamentaux des réseaux informatiques",
+          "en_dette": false
+        },
+        {
+          "ligne": 9,
+          "id": 9,
+          "code": "IT142",
+          "intitule": "Architecture des ordinateurs et systèmes d'exploitation",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT15",
+      "semestre": 1,
+      "specialite": "TC",
+      "categorie": "TRANSVERSALE",
+      "credits": 4,
+      "valide_a": 10.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 10,
+          "id": 10,
+          "code": "IT151",
+          "intitule": "Anglais / Français général 1",
+          "en_dette": false
+        },
+        {
+          "ligne": 11,
+          "id": 11,
+          "code": "IT152",
+          "intitule": "Sport",
+          "en_dette": false
+        },
+        {
+          "ligne": 12,
+          "id": 12,
+          "code": "IT153",
+          "intitule": "Éducation civique",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT21",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 6,
+      "valide_a": 10.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 13,
+          "id": 13,
+          "code": "IT211",
+          "intitule": "Analyse 2",
+          "en_dette": false
+        },
+        {
+          "ligne": 14,
+          "id": 14,
+          "code": "IT212",
+          "intitule": "Algèbre 2",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT22",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 5,
+      "valide_a": 12.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 15,
+          "id": 15,
+          "code": "IT221",
+          "intitule": "Électronique de base",
+          "en_dette": false
+        },
+        {
+          "ligne": 16,
+          "id": 16,
+          "code": "IT222",
+          "intitule": "Électronique des fonctions",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT23",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 7,
+      "valide_a": 12.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 17,
+          "id": 17,
+          "code": "IT231",
+          "intitule": "Technologies et applications Web",
+          "en_dette": false
+        },
+        {
+          "ligne": 18,
+          "id": 18,
+          "code": "IT232",
+          "intitule": "Concepts des réseaux télécoms",
+          "en_dette": false
+        },
+        {
+          "ligne": 19,
+          "id": 19,
+          "code": "IT233",
+          "intitule": "Concepts fondamentaux en TAV",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT24",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "FONDAMENTALE",
+      "credits": 3,
+      "valide_a": 12.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 20,
+          "id": 20,
+          "code": "IT240",
+          "intitule": "Visite d'entreprise",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT25",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "OPTIONNELLE",
+      "credits": 4,
+      "valide_a": 12.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 21,
+          "id": 21,
+          "code": "IT251",
+          "intitule": "Circuits logiques et algèbre de Boole",
+          "en_dette": false
+        },
+        {
+          "ligne": 22,
+          "id": 22,
+          "code": "IT252",
+          "intitule": "Électrotechnique",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT26",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "TRANSVERSALE",
+      "credits": 3,
+      "valide_a": 10.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 23,
+          "id": 23,
+          "code": "IT261",
+          "intitule": "Anglais / Français général 2",
+          "en_dette": false
+        },
+        {
+          "ligne": 24,
+          "id": 24,
+          "code": "IT262",
+          "intitule": "Techniques d'expression",
+          "en_dette": false
+        }
+      ]
+    },
+    {
+      "code": "IT27",
+      "semestre": 2,
+      "specialite": "TC",
+      "categorie": "TRANSVERSALE",
+      "credits": 2,
+      "valide_a": 10.0,
+      "en_dette": false,
+      "ecs": [
+        {
+          "ligne": 25,
+          "id": 25,
+          "code": "IT271",
+          "intitule": "Sport",
+          "en_dette": false
+        },
+        {
+          "ligne": 26,
+          "id": 26,
+          "code": "IT272",
+          "intitule": "Discipline",
+          "en_dette": false
+        }
+      ]
+    }
+  ]
+}

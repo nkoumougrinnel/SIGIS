@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connexion (maquette Mobile-connexion) : en-tête nav_bg avec le logo, carte de connexion,
+     adresse du serveur modifiable en bas. Pas d'inscription sur Android. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/connexion_racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    tools:context=".ConnexionActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/connexion_entete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/nav_bg"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/space_8"
+                android:paddingBottom="88dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:contentDescription="@string/appli_logo"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="50dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/logo_symbole" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_2"
+                        android:fontFamily="@font/inter_bold"
+                        android:importantForAccessibility="no"
+                        android:text="@string/app_name"
+                        android:textColor="@color/nav_text_active"
+                        android:textSize="@dimen/texte_h1" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/connexion_sous_titre"
+                    android:textAppearance="@style/TextAppearance.SIGIS.BodySm"
+                    android:textColor="@color/nav_text" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/connexion_carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_4"
+                android:layout_marginTop="200dp"
+                android:layout_marginEnd="@dimen/space_4"
+                android:layout_marginBottom="@dimen/space_6"
+                app:contentPadding="@dimen/space_6">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:text="@string/connexion_titre"
+                        android:textAppearance="@style/TextAppearance.SIGIS.H2" />
+
+                    <TextView
+                        android:id="@+id/connexion_erreur"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:accessibilityLiveRegion="polite"
+                        android:background="@drawable/fond_alerte_erreur"
+                        android:padding="@dimen/space_3"
+                        android:textAppearance="@style/TextAppearance.SIGIS.BodySm"
+                        android:textColor="@color/danger"
+                        android:visibility="gone"
+                        tools:text="Identifiant ou mot de passe incorrect."
+                        tools:visibility="visible" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/connexion_champ_identifiant"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:hint="@string/champ_identifiant">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/connexion_identifiant"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="username"
+                            android:imeOptions="actionNext"
+                            android:inputType="textEmailAddress|textNoSuggestions"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.SIGIS.Body" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/connexion_champ_mdp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:hint="@string/champ_mot_de_passe"
+                        app:endIconMode="password_toggle">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/connexion_mdp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="password"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.SIGIS.Body" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/connexion_bouton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_6"
+                        android:text="@string/bouton_se_connecter"
+                        app:cornerRadius="@dimen/radius_full" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/connexion_progression"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:indeterminate="true"
+                        android:visibility="gone"
+                        app:indicatorColor="@color/action"
+                        app:trackColor="@color/neutral_bg" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:gravity="center"
+                        android:text="@string/connexion_oubli"
+                        android:textAppearance="@style/TextAppearance.SIGIS.BodySm" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/connexion_serveur"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/space_4"
+        android:background="@drawable/cadre_serveur"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/control_height"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_4"
+        android:paddingEnd="@dimen/space_1">
+
+        <TextView
+            android:id="@+id/connexion_serveur_texte"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.SIGIS.BodySm"
+            tools:text="Serveur : 192.168.1.20" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/connexion_serveur_modifier"
+            style="@style/Widget.SIGIS.Bouton.Discret"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bouton_modifier" />
+    </LinearLayout>
+</LinearLayout>
