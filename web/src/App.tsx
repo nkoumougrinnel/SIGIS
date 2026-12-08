@@ -8,6 +8,9 @@ import { ComptesPersonnel } from "@/pages/ComptesPersonnel";
 import { Connexion } from "@/pages/Connexion";
 import { MesAffectations } from "@/pages/enseignant/MesAffectations";
 import { SaisieNotes } from "@/pages/enseignant/SaisieNotes";
+import { MesDocuments } from "@/pages/etudiant/MesDocuments";
+import { MesNotes } from "@/pages/etudiant/MesNotes";
+import { MonInscription } from "@/pages/etudiant/MonInscription";
 import { MonCompte } from "@/pages/MonCompte";
 import { PageIntrouvable } from "@/pages/PageIntrouvable";
 import { Cloture } from "@/pages/scolarite/Cloture";
@@ -60,6 +63,12 @@ export function App() {
           <Route element={<RouteRole roles={["ENSEIGNANT"]} />}>
             <Route path="mes-affectations" element={<MesAffectations />} />
             <Route path="mes-affectations/:id" element={<SaisieNotes />} />
+          </Route>
+
+          <Route element={<RouteRole roles={["ETUDIANT"]} />}>
+            <Route path="mes-notes" element={<MesNotes />} />
+            <Route path="mon-inscription" element={<MonInscription />} />
+            <Route path="mes-documents" element={<MesDocuments />} />
           </Route>
 
           <Route path="*" element={<PageIntrouvable />} />

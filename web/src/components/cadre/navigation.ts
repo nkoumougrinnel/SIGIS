@@ -2,6 +2,7 @@ import {
   BookOpen,
   CalendarDays,
   FileCheck2,
+  FileText,
   KeyRound,
   LayoutDashboard,
   Link2,
@@ -43,6 +44,10 @@ const entrees: EntreeMenu[] = [
   { libelle: "Clôture", chemin: "/cloture", icone: Lock, roles: ["SCOLARITE"] },
   // Enseignant
   { libelle: "Mes affectations", chemin: "/mes-affectations", icone: BookOpen, roles: ["ENSEIGNANT"] },
+  // Étudiant (maquette Mes-notes)
+  { libelle: "Mes notes", chemin: "/mes-notes", icone: BookOpen, roles: ["ETUDIANT"] },
+  { libelle: "Mon inscription", chemin: "/mon-inscription", icone: SquareCheckBig, roles: ["ETUDIANT"] },
+  { libelle: "Mes documents", chemin: "/mes-documents", icone: FileText, roles: ["ETUDIANT"] },
 ];
 
 export function entreesDuRole(role: Role | undefined): EntreeMenu[] {
