@@ -6,6 +6,8 @@ from . import views
 api_v1 = [
     path("sante/", views.sante, name="sante"),
     path("", include("comptes.urls")),
+    path("", include("structure.urls")),
+    path("", include("scolarite.urls")),
 ]
 
 urlpatterns = [
