@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne « libellé : valeur » en lecture seule (Profil). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View style="@style/SIGIS.Separateur" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/row_height"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/space_2"
+        android:paddingBottom="@dimen/space_2">
+
+        <TextView
+            android:id="@+id/info_libelle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SIGIS.BodySm"
+            tools:text="E-mail" />
+
+        <TextView
+            android:id="@+id/info_valeur"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_3"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:textAppearance="@style/TextAppearance.SIGIS.Label"
+            android:textIsSelectable="true"
+            tools:text="aicha.mbarga@gmail.com" />
+    </LinearLayout>
+</LinearLayout>

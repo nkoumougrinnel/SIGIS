@@ -1,19 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Cadre de l'espace étudiant : en-tête nav_bg (titre, contexte, initiales), contenu, onglets en bas. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/entete"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="@color/nav_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_4"
+        android:paddingTop="@dimen/space_3"
+        android:paddingEnd="@dimen/space_4"
+        android:paddingBottom="@dimen/space_3">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/entete_titre"
+                style="@style/SIGIS.Entete.Titre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                tools:text="Mes notes" />
+
+            <TextView
+                android:id="@+id/entete_sous_titre"
+                style="@style/SIGIS.Entete.SousTitre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:text="ITT1 · A · 2026-2027"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/entete_initiales"
+            android:layout_width="@dimen/avatar"
+            android:layout_height="@dimen/avatar"
+            android:background="@drawable/fond_avatar_entete"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.SIGIS.Label"
+            android:textColor="@color/nav_text_active"
+            android:visibility="invisible"
+            tools:text="AM"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/conteneur"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <View style="@style/SIGIS.Separateur" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/onglets"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/onglets" />
+</LinearLayout>
